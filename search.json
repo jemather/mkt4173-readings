@@ -1,0 +1,859 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Marketing Analytics",
+    "section": "",
+    "text": "Welcome\nThese readings go with MKT4173: Marketing Analytics. There is one reading for each teaching week, covering that week’s two class meetings, with short, runnable examples. Finish the reading and take its quiz in Canvas before the week’s first meeting.\nThe examples use data from a company that manages short-term rental properties. In class, we apply the same skills to real data.",
+    "crumbs": [
+      "Welcome"
+    ]
+  },
+  {
+    "objectID": "reading01/pages/01-what-analytics-is.html",
+    "href": "reading01/pages/01-what-analytics-is.html",
+    "title": "What analytics is",
+    "section": "",
+    "text": "Reporting is not analytics\nEvery company makes marketing decisions: which customers to go after, what to charge, where to spend the advertising budget, what to say. Marketing analytics is using data to make those decisions better. This course teaches you to do that in R, but the code is only a tool. The goal is always a decision someone could act on.\nA lot of what passes for analytics is really reporting: it tells you what happened. Reports are useful, but on their own they don’t tell anyone what to do.\nAnalytics takes the next step and connects the numbers to a decision. Here is the difference, using Grackle Property Management, the made-up company we’ll follow all semester:\nHere is the second row as a chart. Notice that the title says what to conclude, not just what was measured. You’ll write titles like this all semester.\nA quick test: could someone make a different decision because of this number? If not, it’s a report. Analytics doesn’t replace reporting. It starts from it, then asks “so what?”\nTipCheck your understanding\n\n\n\n\nA store manager reports: “Our email list grew by 2,000 subscribers this quarter.” Which follow-up turns that report into analytics?\n\nReport the same number again next quarter\nPut the number in a bar chart\n“Subscribers who joined through the giveaway almost never buy, so we should stop running giveaways.”\nCompare it to the number from last year\n\n\nA chart or a comparison is still describing what happened. Analytics connects the number to a decision someone can act on.\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 1: What Marketing Analytics Is",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>What analytics is</span>"
+    ]
+  },
+  {
+    "objectID": "reading01/pages/01-what-analytics-is.html#reporting-is-not-analytics",
+    "href": "reading01/pages/01-what-analytics-is.html#reporting-is-not-analytics",
+    "title": "What analytics is",
+    "section": "",
+    "text": "Reporting says\nAnalytics says\n\n\n\n\n“We had 8,723 guest stays last year.”\n“Guests who book directly pay more per night, so it’s worth making direct booking easier.”\n\n\n“Referral brought in the fewest leads.”\n“Referral turns 38% of its leads into clients, far more than any other channel. More referral leads could be worth paying for.”\n\n\n“Luxury homes bring Grackle the most fees per year.”\n“Luxury homes bring in the most each year but renew the least, so chasing more of them may not pay off. Find out why they leave first.”",
+    "crumbs": [
+      "Reading 1: What Marketing Analytics Is",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>What analytics is</span>"
+    ]
+  },
+  {
+    "objectID": "reading01/pages/01-what-analytics-is.html#four-kinds-of-questions",
+    "href": "reading01/pages/01-what-analytics-is.html#four-kinds-of-questions",
+    "title": "What analytics is",
+    "section": "Four kinds of questions",
+    "text": "Four kinds of questions\nMarketing questions come in four kinds. Each kind builds on the one before it: you can’t explain something you haven’t described, and you can’t recommend anything until you have some idea of what will happen.\n\n\n\n\n\n\n\n\nKind\nAsks\nA Grackle example\n\n\n\n\nDescriptive\nWhat happened?\nWhat does a typical guest stay bring in?\n\n\nDiagnostic\nWhy did it happen?\nWhy do some homeowners leave Grackle after a year?\n\n\nPredictive\nWhat is likely to happen?\nHow much will a new client be worth over the years they stay?\n\n\nPrescriptive\nWhat should we do?\nWhich kind of homeowner should Grackle go after next?\n\n\n\nThe course moves through these in roughly this order. Each reading tells you at the top which kind of question it helps with, in the “Where this fits” box. When you’re stuck on a project, naming the kind of question you’re asking is often the fastest way to figure out what to do next.\n\n\n\n\n\n\n\nTipCheck your understanding\n\n\n\n\nA Grackle manager asks: “Why did fewer guests book our homes this January than last January?” What kind of question is that?\n\nDescriptive\nDiagnostic\nPredictive\nPrescriptive\n\n\n“Why did it happen?” is diagnostic. “How many fewer bookings?” would be descriptive, and “How many will we get next January?” would be predictive.\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 1: What Marketing Analytics Is",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>What analytics is</span>"
+    ]
+  },
+  {
+    "objectID": "reading01/pages/02-data-and-customer-value.html",
+    "href": "reading01/pages/02-data-and-customer-value.html",
+    "title": "Data and customer value",
+    "section": "",
+    "text": "What one row stands for\nMarketing data comes from many places:\nWhatever the source, every dataset you open is a table, and the first question to ask about any table is: what does one row stand for? That’s called the unit of analysis, and it changes what every number means.\nGrackle keeps one table, grackle_clients, where each row is a client, a homeowner whose home Grackle manages:\nclient_id\nlisting_id\nchannel\nplan\nfee_rate\nsignup_year\nstatus\nyears_with_grackle\n\n\n\n\nC001\nL10919\nSocial ads\nListing only\n0.12\n2019\nActive\n7\n\n\nC002\nL02534\nReferral\nFull service\n0.20\n2017\nLeft\n4\n\n\nC003\nL00316\nSearch ads\nFull service\n0.20\n2023\nLeft\n1\nand another, grackle_stays, where each row is a guest stay at one of those homes:\nstay_id\nclient_id\nmonth\nnights\nnightly_rate\nrevenue\nbooking_site\nrating\n\n\n\n\nS00001\nC293\n1\n1\n286\n286\nAirbnb\n5\n\n\nS00002\nC252\n1\n6\n413\n2478\nAirbnb\n5\n\n\nS00003\nC133\n1\n3\n214\n642\nVrbo\n5\nAsk “what’s the average revenue?” of each and you get very different answers. The average stay brings in $705. The average current client’s home brings in $33,399 over the year, across all of its stays. Neither number is wrong. They answer different questions, and mixing them up is one of the most common mistakes in analytics.\nTipCheck your understanding\n\n\n\n\nIn a table where each row is one homeowner, the average guest revenue is $21,000. What does that number describe?\n\nWhat a typical guest stay brings in\nWhat a typical home brings in over the year, across all its stays\nWhat a typical guest spends on one trip\nWhat Grackle earns from a typical stay\n\n\nOne row is one homeowner, so the average is per home. The per-stay average comes from a table where each row is a stay, and it’s much smaller.\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 1: What Marketing Analytics Is",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Data and customer value</span>"
+    ]
+  },
+  {
+    "objectID": "reading01/pages/02-data-and-customer-value.html#what-one-row-stands-for",
+    "href": "reading01/pages/02-data-and-customer-value.html#what-one-row-stands-for",
+    "title": "Data and customer value",
+    "section": "",
+    "text": "Transactions: purchases, bookings, renewals.\nCustomer records: who each customer is and how they found you.\nMarketing activity: what you spent, on which channel, and what came back.\nWhat customers say: reviews, social posts, survey answers.\nOutside data: public records, events, weather, census figures. Your team project will add a source like this.",
+    "crumbs": [
+      "Reading 1: What Marketing Analytics Is",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Data and customer value</span>"
+    ]
+  },
+  {
+    "objectID": "reading01/pages/02-data-and-customer-value.html#customer-lifetime-value",
+    "href": "reading01/pages/02-data-and-customer-value.html#customer-lifetime-value",
+    "title": "Data and customer value",
+    "section": "Customer lifetime value",
+    "text": "Customer lifetime value\nA customer is worth more than one purchase. Customer lifetime value (CLV) is what a customer is worth over the whole time they stay with you. Two things drive it: how much they bring in each year and how long they stay.\nPicture two of Grackle’s clients. One owns a pricey apartment that brings Grackle a lot of money each year, but the owner leaves after a couple of years. The other owns a modest home that brings in less each year, but stays with Grackle for many years. Over time, the condo owner can easily be worth more. The client who looks biggest today isn’t always the most valuable one.\nCLV matters because it tells a company how much it’s worth spending to win a customer. A company can afford to spend a lot on advertising to win customers who will stay for years, and very little to win ones who won’t. Later in the semester, you’ll put real numbers on this and see which of Grackle’s clients actually win.\n\n\n\n\n\n\n\nTipCheck your understanding\n\n\n\n\nWhich two things drive a customer’s lifetime value?\n\nHow many friends they refer and how often they complain\nHow much they bring in each year and how long they stay\nHow old they are and where they live\nHow they found the company and when they signed up\n\n\nCLV combines value per year with years as a customer. Other facts, like how a customer found you, matter only if they change one of those two.\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 1: What Marketing Analytics Is",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Data and customer value</span>"
+    ]
+  },
+  {
+    "objectID": "reading01/pages/03-meet-grackle.html",
+    "href": "reading01/pages/03-meet-grackle.html",
+    "title": "Meet Grackle",
+    "section": "",
+    "text": "Your team project: a new way to see the market\nGrackle Property Management is a made-up company that manages short-term rental homes for their owners. Owners hand over their homes, and Grackle handles listing, pricing, cleaning, and guest messages. In return, Grackle keeps a fee: a share of each stay’s revenue.\nThat makes Grackle’s customers the homeowners, not the guests. The guests are its clients’ customers. Grackle has worked with 412 homeowners since 2016, manages 184 homes today, and finds new clients through 4 marketing channels. It wants to grow, and the question it can’t yet answer is which homeowners it should go after next.\nThe data about Grackle is made up, but the market it competes in is real. Throughout the semester, you’ll describe Grackle’s business, figure out why some clients are worth more than others, and estimate what a new client is worth.\nGrackle’s next clients are already out there: people who rent out their homes on Airbnb today and manage everything themselves. The Airbnb listings we work with in class are, from Grackle’s point of view, a map of its market. Every listing is a home that could become a client.\nThe obvious ways to slice that market are already in the listings: price, size, room type, neighborhood. Every competitor can see those too, so none of them gives Grackle an edge. Your team’s job is to find a new way to segment the listings, one that Grackle hasn’t thought of and that the listings alone can’t show.\nTo do that, your team will bring in a second, outside dataset, something like:\nYou’ll join it to the listings, usually through a shared location such as a ZIP code. The joined data lets you group listings in a new way, for example “homes within walking distance of major event venues.” Then you’ll make the case, with numbers, for whether that segment is worth going after.\nThe whole course builds toward this. You’ll learn to describe the listings, connect them to your outside data (Meeting 12 is all about joins), compare segments, and estimate their value. By the end, your team will recommend a segment to Grackle and defend it.",
+    "crumbs": [
+      "Reading 1: What Marketing Analytics Is",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Meet Grackle</span>"
+    ]
+  },
+  {
+    "objectID": "reading01/pages/03-meet-grackle.html#your-team-project-a-new-way-to-see-the-market",
+    "href": "reading01/pages/03-meet-grackle.html#your-team-project-a-new-way-to-see-the-market",
+    "title": "Meet Grackle",
+    "section": "",
+    "text": "event venues or a festival calendar,\ntransit stops or walkability,\nschools or family households,\nlocal business or tourism data,\nshort-term rental permits.",
+    "crumbs": [
+      "Reading 1: What Marketing Analytics Is",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Meet Grackle</span>"
+    ]
+  },
+  {
+    "objectID": "reading01/pages/04-getting-ready-for-meeting-2.html",
+    "href": "reading01/pages/04-getting-ready-for-meeting-2.html",
+    "title": "Getting ready for Meeting 2",
+    "section": "",
+    "text": "The script and the console\nThe rest of this reading gets you ready for Meeting 2, your first time writing R. You don’t need to install anything to read it; just follow along. In Meeting 2 you’ll run the same kind of code yourself.\nRStudio, the program you’ll write R in, opens with four panes. Two of them matter most at first:\nYou type in the script, put your cursor on a line, and press Ctrl + Enter (Cmd + Return on a Mac). RStudio sends that line to the console, runs it, and prints the result. R works as a calculator:\n2 + 2\n\n[1] 4\n\n365 / 12\n\n[1] 30.41667\nThe [1] just means “this is the first value in the result.” You can ignore it.\nYou can type straight into the console, and it will run. But the console forgets: close RStudio and that code is gone. The script remembers. Every piece of work in this course lives in a saved script, so you (or your teammates) can run it again later and get the same answer.\nTipCheck your understanding\n\n\n\n\nWhich pane in RStudio should hold the code you want to keep and run again next week?\n\nThe script (top left)\nThe console (bottom left)\nThe Environment pane (top right)\nThe Help pane (bottom right)\n\n\nThe script is a file you save. The console only runs code and shows results; it doesn’t keep your work.\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 1: What Marketing Analytics Is",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Getting ready for Meeting 2</span>"
+    ]
+  },
+  {
+    "objectID": "reading01/pages/04-getting-ready-for-meeting-2.html#the-script-and-the-console",
+    "href": "reading01/pages/04-getting-ready-for-meeting-2.html#the-script-and-the-console",
+    "title": "Getting ready for Meeting 2",
+    "section": "",
+    "text": "Pane\nWhere\nWhat it’s for\n\n\n\n\nScript\nTop left\nWhere you write your code and save it. This is your work.\n\n\nConsole\nBottom left\nWhere code runs and results print.\n\n\nEnvironment\nTop right\nA list of the objects you’ve made (next section).\n\n\nFiles, Plots, Help\nBottom right\nYour folders, your charts, and help pages.",
+    "crumbs": [
+      "Reading 1: What Marketing Analytics Is",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Getting ready for Meeting 2</span>"
+    ]
+  },
+  {
+    "objectID": "reading01/pages/04-getting-ready-for-meeting-2.html#objects-give-a-value-a-name",
+    "href": "reading01/pages/04-getting-ready-for-meeting-2.html#objects-give-a-value-a-name",
+    "title": "Getting ready for Meeting 2",
+    "section": "Objects: give a value a name",
+    "text": "Objects: give a value a name\nMost of the time you won’t want to type the same number over and over. Instead, you store it under a name. Here is a small piece of Grackle’s business: a guest books a home for 3 nights at $180 a night.\n\nnightly_rate &lt;- 180\nnights &lt;- 3\nguest_revenue &lt;- nightly_rate * nights\nguest_revenue\n\n[1] 540\n\n\nRead &lt;- as “gets”: “nightly_rate gets 180.” Each line makes an object, a named value that R remembers, and it shows up in the Environment pane. The last line just types the object’s name, which prints what’s inside.\nGrackle keeps a fee, a share of what the guest pays. On its Full service plan, the fee is 20%:\n\nfee_rate &lt;- 0.20\ngrackle_fee &lt;- guest_revenue * fee_rate\ngrackle_fee\n\n[1] 108\n\n\nA few rules for names: no spaces (use an underscore, as in guest_revenue), start with a letter, and watch your capitals. R treats Guest_revenue and guest_revenue as two different names.\nOne thing surprises almost everyone. If you change nights to 4, guest_revenue does not change on its own. It still holds what it was given when that line ran. To update it, you run the lines below again. That’s one more reason to keep everything in a script: you can rerun it from the top.\n\n\n\n\n\n\n\nTipCheck your understanding\n\n\n\n\nHow do you read nights &lt;- 3 out loud?\n\n“nights is less than minus 3”\n“nights gets 3”\n“compare nights with 3”\n“3 gets nights”\n\n\n&lt;- stores the value on the right under the name on the left. Read it as “gets.”\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 1: What Marketing Analytics Is",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Getting ready for Meeting 2</span>"
+    ]
+  },
+  {
+    "objectID": "reading01/pages/05-functions-packages-and-errors.html",
+    "href": "reading01/pages/05-functions-packages-and-errors.html",
+    "title": "Functions, packages, and errors",
+    "section": "",
+    "text": "Functions and packages\nA function does a job. You write its name, then parentheses, and put what it needs inside. The things inside are called arguments, separated by commas:\nround(365 / 12)\n\n[1] 30\n\nround(365 / 12, digits = 1)\n\n[1] 30.4\n\npaste(\"Grackle keeps\", grackle_fee, \"dollars from this stay\")\n\n[1] \"Grackle keeps 108 dollars from this stay\"\nround() rounds a number; its digits argument says how many decimal places to keep. paste() glues pieces of text together. Text always goes in quotes (\"Grackle keeps\"); numbers and object names don’t.\nR comes with a few hundred functions. Thousands more come in packages, add-ons that other people have written. This course uses one bundle of packages, the tidyverse, almost every meeting. Using a package takes two steps:\nThink of an app on your phone: you install it once, but you open it every time you want to use it. If R says it can’t find a function you’ve used before, the first thing to check is whether you ran library(tidyverse) today.\nTipCheck your understanding\n\n\n\n\nWhich line is written correctly?\n\npaste(Grackle keeps, grackle_fee)\npaste(\"Grackle keeps\", grackle_fee)\npaste(\"Grackle keeps\", \"grackle_fee\") to print the fee’s value\npaste[\"Grackle keeps\", grackle_fee]\n\n\nText goes in quotes; object names don’t, so R looks up what’s stored in them. Function arguments go in parentheses, separated by commas.\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 1: What Marketing Analytics Is",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Functions, packages, and errors</span>"
+    ]
+  },
+  {
+    "objectID": "reading01/pages/05-functions-packages-and-errors.html#functions-and-packages",
+    "href": "reading01/pages/05-functions-packages-and-errors.html#functions-and-packages",
+    "title": "Functions, packages, and errors",
+    "section": "",
+    "text": "install.packages(\"tidyverse\")   # once per computer: downloads it\nlibrary(tidyverse)              # every time you open RStudio: turns it on",
+    "crumbs": [
+      "Reading 1: What Marketing Analytics Is",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Functions, packages, and errors</span>"
+    ]
+  },
+  {
+    "objectID": "reading01/pages/05-functions-packages-and-errors.html#when-r-gives-you-an-error",
+    "href": "reading01/pages/05-functions-packages-and-errors.html#when-r-gives-you-an-error",
+    "title": "Functions, packages, and errors",
+    "section": "When R gives you an error",
+    "text": "When R gives you an error\nYou will see errors every week, including in class. An error isn’t a sign you’ve done something wrong as a person; it’s R telling you what it needs. Here is a typical one:\n\nGuest_revenue * fee_rate\n\nError:\n! object 'Guest_revenue' not found\n\n\nR is saying it has no object called Guest_revenue. The object we made is guest_revenue, with a lowercase g. When you hit an error, work through three steps before asking for help:\n\nRead the error out loud, slowly. R’s messages are terse, but they usually name exactly what’s missing: an object, a function, a parenthesis.\nFind the line. Look at the line that caused it, and the line just before it.\nCompare with code that works. A classmate’s screen, the slides, or an earlier example. The difference between the two is almost always the answer.\n\nThe most common causes are a misspelled name or wrong capital, a missing quote or parenthesis, and a line further up that never got run.\n\n\n\n\n\n\n\nTipCheck your understanding\n\n\n\n\nYour code throws an error. Which is the best first move?\n\nDelete the line and start over\nRead the error out loud, find the line it points to, and compare it with code that works\nAsk a classmate to type it for you\nRun the line again until it works\n\n\nErrors usually name what’s missing. Reading it slowly, finding the line, and comparing with working code solves most of them.\n\n\nPractice only, not graded. Tap an answer to check it.\n\n\n\n\n\n\n\n\n\n\nImportantGraded reading quiz\n\n\n\nThe graded quiz for this reading is in Canvas. It covers the same ideas as the practice questions above, with different questions. Take it before Meeting 2.\nQuiz link coming soon.\n\n\n\n\n\n\n\n\n\nImportantIn class\n\n\n\nIn Meeting 1, we’ll scroll through the real Airbnb listings together and post the marketing questions you’d want answered. As you do, start asking yourself: what’s missing from this table that would change how you’d group these homes? In Meeting 2, you’ll open RStudio, run your first script with a partner, and work through your first errors on purpose.",
+    "crumbs": [
+      "Reading 1: What Marketing Analytics Is",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Functions, packages, and errors</span>"
+    ]
+  },
+  {
+    "objectID": "reading01/pages/06-notebook-drills.html#drill-1.-r-as-a-calculator",
+    "href": "reading01/pages/06-notebook-drills.html#drill-1.-r-as-a-calculator",
+    "title": "Notebook drills",
+    "section": "Drill 1. R as a calculator",
+    "text": "Drill 1. R as a calculator\n___ * ___\n\nMultiply 180 by 3.\nMultiply 180 by 4.\nMultiply 250 by 4.",
+    "crumbs": [
+      "Reading 1: What Marketing Analytics Is",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading01/pages/06-notebook-drills.html#drill-2.-store-a-value-with--",
+    "href": "reading01/pages/06-notebook-drills.html#drill-2.-store-a-value-with--",
+    "title": "Notebook drills",
+    "section": "Drill 2. Store a value with <-",
+    "text": "Drill 2. Store a value with &lt;-\n___ &lt;- ___\n\nStore 3 in nights.\nStore 180 in nightly_rate.\nStore 0.20 in fee_rate.",
+    "crumbs": [
+      "Reading 1: What Marketing Analytics Is",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading01/pages/06-notebook-drills.html#drill-3.-calculate-with-objects",
+    "href": "reading01/pages/06-notebook-drills.html#drill-3.-calculate-with-objects",
+    "title": "Notebook drills",
+    "section": "Drill 3. Calculate with objects",
+    "text": "Drill 3. Calculate with objects\n___ &lt;- ___ * ___\n\nStore nightly_rate times nights in guest_revenue.\nStore guest_revenue times fee_rate in grackle_fee.",
+    "crumbs": [
+      "Reading 1: What Marketing Analytics Is",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading01/pages/06-notebook-drills.html#drill-4.-call-a-function",
+    "href": "reading01/pages/06-notebook-drills.html#drill-4.-call-a-function",
+    "title": "Notebook drills",
+    "section": "Drill 4. Call a function",
+    "text": "Drill 4. Call a function\nround(___, digits = ___)\n\nRound 365 / 12 to 1 digit.\nRound 365 / 12 to 2 digits.\nRound 1000 / 7 to 2 digits.",
+    "crumbs": [
+      "Reading 1: What Marketing Analytics Is",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading01/pages/06-notebook-drills.html#drill-5.-turn-on-a-package",
+    "href": "reading01/pages/06-notebook-drills.html#drill-5.-turn-on-a-package",
+    "title": "Notebook drills",
+    "section": "Drill 5. Turn on a package",
+    "text": "Drill 5. Turn on a package\nlibrary(___)\nNext to it, write how often you run this line: once per computer, or every time you open RStudio?\n\nTurn on the tidyverse.",
+    "crumbs": [
+      "Reading 1: What Marketing Analytics Is",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading01/pages/06-notebook-drills.html#drill-6.-fix-the-error",
+    "href": "reading01/pages/06-notebook-drills.html#drill-6.-fix-the-error",
+    "title": "Notebook drills",
+    "section": "Drill 6. Fix the error",
+    "text": "Drill 6. Fix the error\nEach line has one mistake. Write it again, fixed, and underline the fix.\n\nGuest_revenue * fee_rate\nnightly_rat * nights\nround(365 / 12, digits = 1",
+    "crumbs": [
+      "Reading 1: What Marketing Analytics Is",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading02/pages/01-vectors-many-values-in-one-object.html",
+    "href": "reading02/pages/01-vectors-many-values-in-one-object.html",
+    "title": "Vectors: many values in one object",
+    "section": "",
+    "text": "c(): combine values into a vector\nLast week you stored single values in objects, like nights &lt;- 3. Real marketing data is thousands of values, not one. This week covers how R holds many values at once (Meeting 3) and how it holds a whole table read in from a file (Meeting 4). By the end, you’ll have loaded Grackle’s record of guest stays and checked that all of it arrived.\nHere are the first four guest stays in Grackle’s records. To keep how many nights each guest stayed, you don’t need four objects. You can store all four numbers in one, with c(), which stands for combine:\nnights &lt;- c(1, 6, 3, 3)\nnights\n\n[1] 1 6 3 3\nAn object that holds several values in order is called a vector. Put the values inside c(), separated by commas. Here is the nightly rate each of those four guests paid:\nnightly_rates &lt;- c(286, 413, 214, 284)\nFunctions you already know work on a whole vector at once, and a few new ones are made for vectors:\nsum(nights)            # total nights across the four stays\n\n[1] 13\n\nmean(nightly_rates)    # average nightly rate\n\n[1] 299.25\n\nlength(nightly_rates)  # how many values are in the vector\n\n[1] 4\n\nsort(nightly_rates)    # the values from lowest to highest\n\n[1] 214 284 286 413\nMath between two vectors works position by position: the first value times the first value, the second times the second, and so on. That gives each stay’s revenue in one line:\nnights * nightly_rates\n\n[1]  286 2478  642  852\nThe first guest paid 1 × 286, the second 6 × 413, and so on. Keep this picture in mind: a vector is a lot like one column of a spreadsheet. You’ll see why that matters on the third page.\nTipCheck your understanding\n\n\n\n\nYou run nights &lt;- c(2, 5, 1). What does length(nights) give you?\n\n8, the total of the values\n3, the number of values in the vector\n5, the biggest value\n2, the first value\n\n\nlength() counts how many values a vector holds. sum() would add them up to 8.\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 2: Vectors, Data Frames, and Importing Data",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Vectors: many values in one object</span>"
+    ]
+  },
+  {
+    "objectID": "reading02/pages/01-vectors-many-values-in-one-object.html#three-kinds-of-values",
+    "href": "reading02/pages/01-vectors-many-values-in-one-object.html#three-kinds-of-values",
+    "title": "Vectors: many values in one object",
+    "section": "Three kinds of values",
+    "text": "Three kinds of values\nNot every column is numbers. Here is where each of the four guests booked:\n\nbooking_sites &lt;- c(\"Airbnb\", \"Airbnb\", \"Vrbo\", \"Airbnb\")\nbooking_sites\n\n[1] \"Airbnb\" \"Airbnb\" \"Vrbo\"   \"Airbnb\"\n\n\nText goes in quotes, just as it did in paste() last week. You’ll work with three kinds of values in this course:\n\n\n\n\n\n\n\n\n\nKind\nLooks like\nR calls it\nExample\n\n\n\n\nNumbers\n286, 0.20\nnumeric (dbl)\nnightly rates, nights, ratings\n\n\nText\n\"Airbnb\" (in quotes)\ncharacter (chr)\nbooking site, customer name\n\n\nTRUE / FALSE\nTRUE, FALSE (no quotes)\nlogical (lgl)\ndid the guest leave a review?\n\n\n\nTRUE and FALSE come from asking R a question. Compare a vector with a number and you get one answer per value:\n\nnightly_rates &gt; 250\n\n[1]  TRUE  TRUE FALSE  TRUE\n\n\nThree of the four stays cost more than $250 a night. In Meeting 5, you’ll use exactly this kind of question to keep only the rows you want.\nOne vector holds one kind of value. If you mix them, R doesn’t stop you. It quietly turns everything into the most flexible kind, which is text:\n\nc(286, \"Airbnb\", TRUE)\n\n[1] \"286\"    \"Airbnb\" \"TRUE\"  \n\n\nThe quotes give it away: \"286\" is now text, not a number. This matters in real data. A price stored as \"$286\", with a dollar sign, is text, and R won’t average text:\n\nprices_as_text &lt;- c(\"$286\", \"$413\")\nmean(prices_as_text)\n\nWarning in mean.default(prices_as_text): argument is not numeric or logical:\nreturning NA\n\n\n[1] NA\n\n\nR gives up and returns NA with a warning. When a column of numbers won’t add up, check whether R is treating it as text. You’ll fix a column like this in Meeting 7.\n\n\n\n\n\n\n\nTipCheck your understanding\n\n\n\n\nWhich of these is stored as text (character) in R?\n\n250\nTRUE\n\"Vrbo\"\n0.12\n\n\nQuotes make a value text. Numbers and TRUE/FALSE are written without quotes.\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 2: Vectors, Data Frames, and Importing Data",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Vectors: many values in one object</span>"
+    ]
+  },
+  {
+    "objectID": "reading02/pages/02-picking-values-and-missing-values.html",
+    "href": "reading02/pages/02-picking-values-and-missing-values.html",
+    "title": "Picking values and missing values",
+    "section": "",
+    "text": "Pick one value by position\nEvery value in a vector has a position: first, second, third. To pull one out, put its position in square brackets after the vector’s name:\nnightly_rates[2]\n\n[1] 413\n\nbooking_sites[3]\n\n[1] \"Vrbo\"\nThe second stay cost $413 a night; the third was booked on Vrbo. Notice the brackets are square. Round parentheses mean “run a function,” so nightly_rates(2) stops with an error: R goes looking for a function called nightly_rates and finds none.\nnightly_rates(2)\n\nError in `nightly_rates()`:\n! could not find function \"nightly_rates\"\nYou won’t pick values by position often in this course. Most of the time you’ll choose rows by what’s in them, with filter(). But brackets are the quickest way to check one value, and you’ll see them in other people’s code.\nTipCheck your understanding\n\n\n\n\nbooking_sites &lt;- c(\"Airbnb\", \"Vrbo\", \"Direct\"). Which line gives you \"Direct\"?\n\nbooking_sites(3)\nbooking_sites[3]\nbooking_sites[Direct]\nc(booking_sites, 3)\n\n\nSquare brackets pick a value by its position, and “Direct” is third. Round parentheses would make R look for a function called booking_sites.\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 2: Vectors, Data Frames, and Importing Data",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Picking values and missing values</span>"
+    ]
+  },
+  {
+    "objectID": "reading02/pages/02-picking-values-and-missing-values.html#na-a-value-r-doesnt-know",
+    "href": "reading02/pages/02-picking-values-and-missing-values.html#na-a-value-r-doesnt-know",
+    "title": "Picking values and missing values",
+    "section": "NA: a value R doesn’t know",
+    "text": "NA: a value R doesn’t know\nHere are the ratings those four guests gave their stays, on a scale of 1 to 5:\n\nratings &lt;- c(5, 5, 5, NA)\nratings\n\n[1]  5  5  5 NA\n\n\nThe fourth guest never left a review. NA stands for not available: R’s placeholder for a value that should be there but isn’t known. It isn’t zero, and it isn’t skipped. It still takes up a spot:\n\nlength(ratings)\n\n[1] 4\n\n\nNow try to average the ratings:\n\nmean(ratings)\n\n[1] NA\n\n\nThe answer is NA. That’s on purpose. R can’t know what the fourth guest would have said, so it can’t know the average either. Almost any calculation that touches an NA comes out NA.\nThink about what the other choices would mean. If R treated the missing rating as a 0, it would pull the average down as though the guest hated the stay, when they just didn’t write a review. In marketing data, missing values are everywhere: customers who skip a survey question, orders with no coupon code, guests who never rate. Each one is a choice you’ll have to make on purpose. In Meeting 6 you’ll learn the fix, which tells R to leave the NAs out.\n\n\n\n\n\n\n\nTipCheck your understanding\n\n\n\n\nratings &lt;- c(4, NA, 5). What does length(ratings) give you?\n\n2, because the NA doesn’t count\n3, because the NA still takes up a spot\nNA, because there’s an NA in the vector\nAn error\n\n\nAn NA is a value R doesn’t know, but it is still there, so it counts toward the length. It’s calculations on the values, like mean(), that come out NA.\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 2: Vectors, Data Frames, and Importing Data",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Picking values and missing values</span>"
+    ]
+  },
+  {
+    "objectID": "reading02/pages/03-from-vectors-to-a-data-frame.html",
+    "href": "reading02/pages/03-from-vectors-to-a-data-frame.html",
+    "title": "From vectors to a data frame",
+    "section": "",
+    "text": "A data frame is vectors side by side\nYou now have four vectors about the same four stays: nights, nightly_rates, booking_sites and ratings. Each one is a column. Line them up side by side and you have a table, which R calls a data frame:\nTwo rules hold for every data frame you’ll use:\nGrackle’s real record of guest stays, grackle_stays, is built just like this, only with more columns and thousands of rows. Nobody types that in by hand. It lives in a file, and the next step is reading it into R.\nTipCheck your understanding\n\n\n\n\nIn a data frame of customer orders, one row per order, what is each column?\n\nOne customer’s full history\nOne vector: the same piece of information for every order, all of one kind\nA mix of numbers and text about one order\nA summary of all the orders\n\n\nA column is a vector, so every value in it is the same kind. A row runs across the columns and describes one order.\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 2: Vectors, Data Frames, and Importing Data",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>From vectors to a data frame</span>"
+    ]
+  },
+  {
+    "objectID": "reading02/pages/03-from-vectors-to-a-data-frame.html#a-data-frame-is-vectors-side-by-side",
+    "href": "reading02/pages/03-from-vectors-to-a-data-frame.html#a-data-frame-is-vectors-side-by-side",
+    "title": "From vectors to a data frame",
+    "section": "",
+    "text": "Each column is one vector, so it holds one kind of value. booking_sites is all text, and nightly_rates is all numbers.\nEach row is one unit: here, one guest stay. Every column has the same length, so the values in a row all describe the same stay. (Last week’s question, “what does one row stand for?”, is about exactly this.)",
+    "crumbs": [
+      "Reading 2: Vectors, Data Frames, and Importing Data",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>From vectors to a data frame</span>"
+    ]
+  },
+  {
+    "objectID": "reading02/pages/03-from-vectors-to-a-data-frame.html#read-a-file-with-read_csv",
+    "href": "reading02/pages/03-from-vectors-to-a-data-frame.html#read-a-file-with-read_csv",
+    "title": "From vectors to a data frame",
+    "section": "Read a file with read_csv()",
+    "text": "Read a file with read_csv()\nMost marketing data arrives as a CSV file (“comma-separated values”): a plain-text table where each line is a row and commas separate the columns. Spreadsheet programs open CSVs, and so does R.\nIn this course, your files live in a data folder inside your course project. Before you read a file, ask R to look in that folder:\nlist.files(\"data\")\nR prints the name of every file in that folder, in quotes. If grackle_stays.csv is in the list, R can see it. If you get character(0) instead, R is looking in the wrong place: usually the project isn’t open, or the file isn’t in data. Fix that first. Nothing after this step will work until it’s fixed.\nNow read the file. read_csv() comes with the tidyverse, so turn that on first:\n\nlibrary(tidyverse)\n\n\ngrackle_stays &lt;- read_csv(\"data/grackle_stays.csv\")\n\nRows: 8723 Columns: 8\n── Column specification ────────────────────────────────────────────────────────\nDelimiter: \",\"\nchr (3): stay_id, client_id, booking_site\ndbl (5): month, nights, nightly_rate, revenue, rating\n\nℹ Use `spec()` to retrieve the full column specification for this data.\nℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.\n\n\nRead that line out loud: “grackle_stays gets the result of reading the file data/grackle_stays.csv.” Three things to notice:\n\nThe path is in quotes, with a forward slash between the folder and the file name: \"data/grackle_stays.csv\".\nThe block of text after it is not an error. read_csv() reports how many rows and columns it read and what kind of value it found in each column (chr for text, dbl for numbers). It’s worth a glance: if a column you expected to be numbers shows up as chr, something in it is text.\nNothing else prints. Like nights &lt;- 3, the &lt;- stores the table in an object instead of printing it. You’ll see grackle_stays appear in the Environment pane.\n\nIf you misspell the file name, R tells you it can’t find the file:\n\nread_csv(\"data/grackle_stay.csv\")\n\nError:\n! 'data/grackle_stay.csv' does not exist in current working directory:\n  '/Users/you/Documents/mkt4173'.\n\n\nR says the file does not exist, because the file is called grackle_stays.csv, with an s. (The folder at the end is your project folder, where R is looking; yours will show your own.) That’s last week’s three steps again: read the error, find the line, and compare the name letter by letter with what list.files() showed you.\n\n\n\n\n\n\nWarningread_csv() is not read.csv()\n\n\n\nBase R has its own function, read.csv(), with a dot. It also reads CSV files, but it makes a slightly different kind of table and handles some columns differently. In this course, always use read_csv(), with an underscore, from the tidyverse.\n\n\n\n\n\n\n\n\n\nTipCheck your understanding\n\n\n\n\nYou’re about to read data/grackle_clients.csv, but you’re not sure the file is where R is looking. What should you run first?\n\nread.csv(\"grackle_clients\")\nlist.files(\"data\")\nglimpse(grackle_clients)\nlibrary(grackle_clients)\n\n\nlist.files(\"data\") shows what’s in the data folder. If the file is there, read_csv() with the same path will find it.\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 2: Vectors, Data Frames, and Importing Data",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>From vectors to a data frame</span>"
+    ]
+  },
+  {
+    "objectID": "reading02/pages/04-checking-what-you-loaded.html",
+    "href": "reading02/pages/04-checking-what-you-loaded.html",
+    "title": "Checking what you loaded",
+    "section": "",
+    "text": "Check the import before anything else\nA file can load without an error and still be wrong: the wrong file, an old copy, or one that got cut off partway through a download. So before you analyze anything, check what you got. Type the object’s name to print it:\ngrackle_stays\n\n# A tibble: 8,723 × 8\n   stay_id client_id month nights nightly_rate revenue booking_site rating\n   &lt;chr&gt;   &lt;chr&gt;     &lt;dbl&gt;  &lt;dbl&gt;        &lt;dbl&gt;   &lt;dbl&gt; &lt;chr&gt;         &lt;dbl&gt;\n 1 S00001  C293          1      1          286     286 Airbnb            5\n 2 S00002  C252          1      6          413    2478 Airbnb            5\n 3 S00003  C133          1      3          214     642 Vrbo              5\n 4 S00004  C325          1      3          284     852 Airbnb           NA\n 5 S00005  C148          1      1          368     368 Vrbo              5\n 6 S00006  C021          1      2          131     262 Airbnb            4\n 7 S00007  C135          1      3          243     729 Direct            5\n 8 S00008  C014          1      3          115     345 Airbnb            5\n 9 S00009  C001          1      3          151     453 Direct            5\n10 S00010  C060          1      5          659    3295 Airbnb            5\n# ℹ 8,713 more rows\nThe first line tells you the most important thing: the table is 8,723 rows by 8 columns. Under each column name is its kind (&lt;chr&gt; or &lt;dbl&gt;). R prints only the first 10 rows to save space, and the last line tells you how many more there are. Notice the NA in the rating column: the guest from the fourth stay again.\nThree functions give you the same facts one at a time:\nnrow(grackle_stays)   # how many rows\n\n[1] 8723\n\nncol(grackle_stays)   # how many columns\n\n[1] 8\nand glimpse() turns the table on its side, with one line per column, so you can see every column even when there are too many to fit across the screen:\nglimpse(grackle_stays)\n\nRows: 8,723\nColumns: 8\n$ stay_id      &lt;chr&gt; \"S00001\", \"S00002\", \"S00003\", \"S00004\", \"S00005\", \"S00006…\n$ client_id    &lt;chr&gt; \"C293\", \"C252\", \"C133\", \"C325\", \"C148\", \"C021\", \"C135\", \"…\n$ month        &lt;dbl&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …\n$ nights       &lt;dbl&gt; 1, 6, 3, 3, 1, 2, 3, 3, 3, 5, 4, 3, 1, 1, 9, 1, 2, 4, 3, …\n$ nightly_rate &lt;dbl&gt; 286, 413, 214, 284, 368, 131, 243, 115, 151, 659, 230, 21…\n$ revenue      &lt;dbl&gt; 286, 2478, 642, 852, 368, 262, 729, 345, 453, 3295, 920, …\n$ booking_site &lt;chr&gt; \"Airbnb\", \"Airbnb\", \"Vrbo\", \"Airbnb\", \"Vrbo\", \"Airbnb\", \"…\n$ rating       &lt;dbl&gt; 5, 5, 5, NA, 5, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, NA, 5, 5, 5…\nEach line is one column: its name, its kind, and its first few values. Look back at the diagram on the previous page. Each of these lines is one of those vectors.\nKnow what number you expect before you check. If someone tells you Grackle hosted 8,723 stays and nrow() says something else, stop and find out why before you go on. In class, everyone checks the row count at the same moment: if your number doesn’t match the room’s, it’s much easier to fix now than three steps later.\nTipCheck your understanding\n\n\n\n\nWhat does glimpse() show you about a table?\n\nA chart of every column\nOnly the first row\nOne line per column: its name, its kind, and its first few values\nThe average of every column\n\n\nglimpse() turns the table on its side, so every column fits on screen. nrow() and ncol() give the size as single numbers.\n\n\nPractice only, not graded. Tap an answer to check it.\nImportantGraded reading quiz\n\n\n\nThe graded quiz for this reading is in Canvas. It covers the same ideas as the practice questions above, with different questions. Take it before Meeting 3.\nQuiz link coming soon.",
+    "crumbs": [
+      "Reading 2: Vectors, Data Frames, and Importing Data",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Checking what you loaded</span>"
+    ]
+  },
+  {
+    "objectID": "reading02/pages/04-checking-what-you-loaded.html#check-the-import-before-anything-else",
+    "href": "reading02/pages/04-checking-what-you-loaded.html#check-the-import-before-anything-else",
+    "title": "Checking what you loaded",
+    "section": "",
+    "text": "ImportantIn class\n\n\n\nIn Meeting 3, you’ll predict what short vectors of Austin prices and ratings will do before you run them, including one with an NA. In Meeting 4, you’ll read the real Austin Airbnb listings into R and check the row count together.",
+    "crumbs": [
+      "Reading 2: Vectors, Data Frames, and Importing Data",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Checking what you loaded</span>"
+    ]
+  },
+  {
+    "objectID": "reading02/pages/05-notebook-drills.html#drill-1.-make-a-vector-with-c",
+    "href": "reading02/pages/05-notebook-drills.html#drill-1.-make-a-vector-with-c",
+    "title": "Notebook drills",
+    "section": "Drill 1. Make a vector with c()",
+    "text": "Drill 1. Make a vector with c()\n___ &lt;- c(___, ___, ___)\n\nStore 1, 6, 3 in nights.\nStore 286, 413, 214 in nightly_rates.\nStore 5, 4, 5 in ratings.\nStore “Airbnb”, “Vrbo”, “Direct” in booking_sites. Text needs quotes.",
+    "crumbs": [
+      "Reading 2: Vectors, Data Frames, and Importing Data",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading02/pages/05-notebook-drills.html#drill-2.-use-a-function-on-a-vector",
+    "href": "reading02/pages/05-notebook-drills.html#drill-2.-use-a-function-on-a-vector",
+    "title": "Notebook drills",
+    "section": "Drill 2. Use a function on a vector",
+    "text": "Drill 2. Use a function on a vector\n___(nightly_rates)\n\nAdd up the nightly rates with sum().\nAverage them with mean().\nCount them with length().\nPut them in order with sort().",
+    "crumbs": [
+      "Reading 2: Vectors, Data Frames, and Importing Data",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading02/pages/05-notebook-drills.html#drill-3.-pick-one-value-by-position",
+    "href": "reading02/pages/05-notebook-drills.html#drill-3.-pick-one-value-by-position",
+    "title": "Notebook drills",
+    "section": "Drill 3. Pick one value by position",
+    "text": "Drill 3. Pick one value by position\n___[___]\n\nThe first value of nightly_rates.\nThe third value of nightly_rates.\nThe third value of nights.\nThe second value of booking_sites.",
+    "crumbs": [
+      "Reading 2: Vectors, Data Frames, and Importing Data",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading02/pages/05-notebook-drills.html#drill-4.-ask-a-truefalse-question",
+    "href": "reading02/pages/05-notebook-drills.html#drill-4.-ask-a-truefalse-question",
+    "title": "Notebook drills",
+    "section": "Drill 4. Ask a TRUE/FALSE question",
+    "text": "Drill 4. Ask a TRUE/FALSE question\nnightly_rates &gt; ___\nNext to each, write how many TRUEs you expect.\n\nWhich rates are above 200?\nWhich are above 250?\nWhich are above 400?",
+    "crumbs": [
+      "Reading 2: Vectors, Data Frames, and Importing Data",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading02/pages/05-notebook-drills.html#drill-5.-a-vector-with-a-missing-value",
+    "href": "reading02/pages/05-notebook-drills.html#drill-5.-a-vector-with-a-missing-value",
+    "title": "Notebook drills",
+    "section": "Drill 5. A vector with a missing value",
+    "text": "Drill 5. A vector with a missing value\n___(c(5, 4, NA, 5))\nNext to each, write what you expect R to print.\n\nCount the values with length().\nAdd them up with sum().\nAverage them with mean().",
+    "crumbs": [
+      "Reading 2: Vectors, Data Frames, and Importing Data",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading02/pages/05-notebook-drills.html#drill-6.-read-a-file",
+    "href": "reading02/pages/05-notebook-drills.html#drill-6.-read-a-file",
+    "title": "Notebook drills",
+    "section": "Drill 6. Read a file",
+    "text": "Drill 6. Read a file\n___ &lt;- read_csv(\"data/___.csv\")\nAbove the first rung, write the line that turns on the tidyverse.\n\nRead grackle_stays.csv into grackle_stays.\nRead grackle_clients.csv into grackle_clients.\nRead grackle_homes.csv into grackle_homes.",
+    "crumbs": [
+      "Reading 2: Vectors, Data Frames, and Importing Data",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading02/pages/05-notebook-drills.html#drill-7.-check-one-table-three-ways",
+    "href": "reading02/pages/05-notebook-drills.html#drill-7.-check-one-table-three-ways",
+    "title": "Notebook drills",
+    "section": "Drill 7. Check one table three ways",
+    "text": "Drill 7. Check one table three ways\n___(grackle_stays)\n\nCount its rows with nrow().\nCount its columns with ncol().\nSee every column on its side with glimpse().",
+    "crumbs": [
+      "Reading 2: Vectors, Data Frames, and Importing Data",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading02/pages/05-notebook-drills.html#drill-8.-fix-the-error",
+    "href": "reading02/pages/05-notebook-drills.html#drill-8.-fix-the-error",
+    "title": "Notebook drills",
+    "section": "Drill 8. Fix the error",
+    "text": "Drill 8. Fix the error\nEach line has one mistake. Write it again, fixed, and underline the fix.\n\nnights &lt;- c(1, 6 3)\nbooking_sites &lt;- c(Airbnb, \"Vrbo\")\nnightly_rates(2)\ngrackle_stays &lt;- read_csv(data/grackle_stays.csv)\ngrackle_stays &lt;- read_csv(\"data/grackle_stay.csv\")",
+    "crumbs": [
+      "Reading 2: Vectors, Data Frames, and Importing Data",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading03/pages/01-choosing-columns-and-rows.html",
+    "href": "reading03/pages/01-choosing-columns-and-rows.html",
+    "title": "Choosing columns and rows",
+    "section": "",
+    "text": "The pipe: “and then”\nThis week covers the two moves that come before almost every analysis: picking out the rows and columns you need (Meeting 5), then turning many rows into a few numbers (Meeting 6).\nThis reading uses data from Grackle Property Management, a made-up company that manages short-term rental homes for their owners. Each row of grackle_stays is one guest stay at a home Grackle manages:\nThe first line says the table is 8,723 rows by 8 columns. R prints only the first 10 rows; the last line tells you how many more there are.\nEvery analysis in this course is written as a chain of steps. The symbol that links the steps is the pipe, |&gt;. Read it out loud as “and then”:\ngrackle_stays |&gt;\n  select(stay_id, booking_site, revenue)\n\n# A tibble: 8,723 × 3\n   stay_id booking_site revenue\n   &lt;chr&gt;   &lt;chr&gt;          &lt;dbl&gt;\n 1 S00001  Airbnb           286\n 2 S00002  Airbnb          2478\n 3 S00003  Vrbo             642\n 4 S00004  Airbnb           852\n 5 S00005  Vrbo             368\n 6 S00006  Airbnb           262\n 7 S00007  Direct           729\n 8 S00008  Airbnb           345\n 9 S00009  Direct           453\n10 S00010  Airbnb          3295\n# ℹ 8,713 more rows\n“Take grackle_stays, and then select the columns stay_id, booking_site, and revenue.” The table always goes first, and each step after a pipe works on whatever the step before it produced. Chains can be as long as you need, one step per line, which makes them easy to read from top to bottom.\nTipCheck your understanding\n\n\n\n\nIn grackle_stays |&gt; filter(rating == 5), what does filter() work on?\n\nThe grackle_stays table, passed along by the pipe\nNothing, because no table is named inside the parentheses\nThe column called rating only\nThe last table you printed\n\n\nThe pipe hands the table on its left to the function on its right, so you don’t name the table again inside filter().\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 3: Choosing Rows and Summarizing by Group",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Choosing columns and rows</span>"
+    ]
+  },
+  {
+    "objectID": "reading03/pages/01-choosing-columns-and-rows.html#select-keep-the-columns-you-need",
+    "href": "reading03/pages/01-choosing-columns-and-rows.html#select-keep-the-columns-you-need",
+    "title": "Choosing columns and rows",
+    "section": "select(): keep the columns you need",
+    "text": "select(): keep the columns you need\nselect() keeps the columns you name, in the order you name them, and drops the rest. The example above kept 3 of the 8 columns. Notice what didn’t change: every row is still there. select() never removes rows.\nWhy bother? Real tables are wide. The Austin listings you’ll use in class have 90 columns. Picking the handful that matter to your question makes the output readable and makes mistakes easier to spot.\n\n\n\n\n\n\n\nTipCheck your understanding\n\n\n\n\nAfter select(stay_id, revenue), how many rows are left?\n\n2\nOnly the rows with a revenue\nThe same number as before\nIt depends on the revenue values\n\n\nselect() only chooses columns. Every row stays.\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 3: Choosing Rows and Summarizing by Group",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Choosing columns and rows</span>"
+    ]
+  },
+  {
+    "objectID": "reading03/pages/01-choosing-columns-and-rows.html#filter-keep-the-rows-you-need",
+    "href": "reading03/pages/01-choosing-columns-and-rows.html#filter-keep-the-rows-you-need",
+    "title": "Choosing columns and rows",
+    "section": "filter(): keep the rows you need",
+    "text": "filter(): keep the rows you need\nfilter() keeps the rows that meet a condition and drops the rest. Here are only the stays booked directly with Grackle:\n\ngrackle_stays |&gt;\n  filter(booking_site == \"Direct\")\n\n# A tibble: 1,632 × 8\n   stay_id client_id month nights nightly_rate revenue booking_site rating\n   &lt;chr&gt;   &lt;chr&gt;     &lt;dbl&gt;  &lt;dbl&gt;        &lt;dbl&gt;   &lt;dbl&gt; &lt;chr&gt;         &lt;dbl&gt;\n 1 S00007  C135          1      3          243     729 Direct            5\n 2 S00009  C001          1      3          151     453 Direct            5\n 3 S00014  C074          1      1          135     135 Direct            5\n 4 S00015  C411          1      9           79     711 Direct            5\n 5 S00024  C233          1      5          282    1410 Direct            5\n 6 S00026  C097          1      1          151     151 Direct            5\n 7 S00028  C225          1      5          158     790 Direct            5\n 8 S00031  C224          1      1           64      64 Direct           NA\n 9 S00035  C107          1      2          236     472 Direct            5\n10 S00037  C278          1      4          258    1032 Direct            4\n# ℹ 1,622 more rows\n\n\nThe first line of the output shows 1,632 rows instead of 8,723. Every column is still there. select() picks columns; filter() picks rows.\nTwo details trip up almost everyone the first time:\n\nTwo equals signs. == asks “is this equal to?” A single = means something else in R, so filter(booking_site = \"Direct\") stops with an error. R’s message even suggests the fix:\n\n\ngrackle_stays |&gt;\n  filter(booking_site = \"Direct\")\n\nError in `filter()`:\n! We detected a named input.\nℹ This usually means that you've used `=` instead of `==`.\nℹ Did you mean `booking_site == \"Direct\"`?\n\n\n\nQuotes around text, not around numbers. \"Direct\" is text, so it needs quotes; without them, R looks for an object called Direct and can’t find one. Numbers go without quotes, and you can compare them with &gt;, &lt;, &gt;= and &lt;=:\n\n\ngrackle_stays |&gt;\n  filter(revenue &gt; 2000)\n\n# A tibble: 530 × 8\n   stay_id client_id month nights nightly_rate revenue booking_site rating\n   &lt;chr&gt;   &lt;chr&gt;     &lt;dbl&gt;  &lt;dbl&gt;        &lt;dbl&gt;   &lt;dbl&gt; &lt;chr&gt;         &lt;dbl&gt;\n 1 S00002  C252          1      6          413    2478 Airbnb            5\n 2 S00010  C060          1      5          659    3295 Airbnb            5\n 3 S00046  C343          1      8          511    4088 Airbnb            5\n 4 S00057  C139          1      8          263    2104 Direct            4\n 5 S00061  C045          1      6          561    3366 Airbnb            5\n 6 S00066  C156          1      9          262    2358 Airbnb            5\n 7 S00083  C015          1      9          253    2277 Airbnb            5\n 8 S00085  C060          1      4          727    2908 Airbnb            5\n 9 S00093  C040          1      6          432    2592 Airbnb            5\n10 S00111  C024          1      4          546    2184 Direct            5\n# ℹ 520 more rows\n\n\n530 stays brought in more than $2,000.\n\n\n\n\n\n\n\nTipCheck your understanding\n\n\n\n\nYou run filter(booking_site = \"Airbnb\") and R stops with an error. What’s the one-character fix?\n\nRemove the quotes around “Airbnb”\nUse == instead of =\nUse select() instead of filter()\nAdd a second set of parentheses\n\n\n== compares. A single = means something else in R, which is why R stops and even suggests ==.\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 3: Choosing Rows and Summarizing by Group",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Choosing columns and rows</span>"
+    ]
+  },
+  {
+    "objectID": "reading03/pages/01-choosing-columns-and-rows.html#more-than-one-condition",
+    "href": "reading03/pages/01-choosing-columns-and-rows.html#more-than-one-condition",
+    "title": "Choosing columns and rows",
+    "section": "More than one condition",
+    "text": "More than one condition\nPut & (“and”) between two conditions to keep rows that meet both:\n\ngrackle_stays |&gt;\n  filter(booking_site == \"Direct\" & revenue &gt; 1000)\n\n# A tibble: 305 × 8\n   stay_id client_id month nights nightly_rate revenue booking_site rating\n   &lt;chr&gt;   &lt;chr&gt;     &lt;dbl&gt;  &lt;dbl&gt;        &lt;dbl&gt;   &lt;dbl&gt; &lt;chr&gt;         &lt;dbl&gt;\n 1 S00024  C233          1      5          282    1410 Direct            5\n 2 S00037  C278          1      4          258    1032 Direct            4\n 3 S00057  C139          1      8          263    2104 Direct            4\n 4 S00111  C024          1      4          546    2184 Direct            5\n 5 S00116  C412          1     15          157    2355 Direct            4\n 6 S00186  C060          1      5          661    3305 Direct            5\n 7 S00187  C275          1      6          245    1470 Direct            4\n 8 S00209  C121          1      7          241    1687 Direct           NA\n 9 S00230  C270          1      4          476    1904 Direct            4\n10 S00262  C324          1      7          303    2121 Direct            4\n# ℹ 295 more rows\n\n\nThat leaves 305 stays. To keep rows that match any of several values in one column, use %in% with a list of values inside c(). Here are the stays in March or October (months 3 and 10), Grackle’s two busiest months:\n\ngrackle_stays |&gt;\n  filter(month %in% c(3, 10))\n\n# A tibble: 1,967 × 8\n   stay_id client_id month nights nightly_rate revenue booking_site rating\n   &lt;chr&gt;   &lt;chr&gt;     &lt;dbl&gt;  &lt;dbl&gt;        &lt;dbl&gt;   &lt;dbl&gt; &lt;chr&gt;         &lt;dbl&gt;\n 1 S01092  C242          3      3          211     633 Airbnb            5\n 2 S01093  C091          3      2          286     572 Direct           NA\n 3 S01094  C294          3      4          212     848 Airbnb            5\n 4 S01095  C270          3      5          532    2660 Direct            5\n 5 S01096  C219          3      1          623     623 Airbnb            5\n 6 S01097  C135          3      3          223     669 Direct            5\n 7 S01098  C168          3      2          197     394 Direct            5\n 8 S01099  C018          3      1          214     214 Vrbo             NA\n 9 S01100  C286          3      2          165     330 Direct           NA\n10 S01101  C399          3      1          202     202 Airbnb            5\n# ℹ 1,957 more rows\n\n\nAnd you can chain filter() and select() in one pipe. Read this one out loud before you look at the output:\n\ngrackle_stays |&gt;\n  filter(booking_site == \"Direct\" & revenue &gt; 1000) |&gt;\n  select(stay_id, nights, revenue)\n\n# A tibble: 305 × 3\n   stay_id nights revenue\n   &lt;chr&gt;    &lt;dbl&gt;   &lt;dbl&gt;\n 1 S00024       5    1410\n 2 S00037       4    1032\n 3 S00057       8    2104\n 4 S00111       4    2184\n 5 S00116      15    2355\n 6 S00186       5    3305\n 7 S00187       6    1470\n 8 S00209       7    1687\n 9 S00230       4    1904\n10 S00262       7    2121\n# ℹ 295 more rows\n\n\n“Take grackle_stays, and then keep the Direct stays over $1,000, and then keep three columns.” Order matters a little: if you select() away booking_site first, the filter() after it has nothing to check.\n\n\n\n\n\n\n\nTipCheck your understanding\n\n\n\n\nWhich line keeps only Direct stays that lasted more than 3 nights?\n\nfilter(booking_site == \"Direct\" %in% nights &gt; 3)\nfilter(booking_site == \"Direct\" & nights &gt; 3)\nselect(booking_site == \"Direct\", nights &gt; 3)\nfilter(booking_site == \"Direct\") & filter(nights &gt; 3)\n\n\n& between two conditions keeps rows that meet both.\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 3: Choosing Rows and Summarizing by Group",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Choosing columns and rows</span>"
+    ]
+  },
+  {
+    "objectID": "reading03/pages/02-from-rows-to-summaries.html",
+    "href": "reading03/pages/02-from-rows-to-summaries.html",
+    "title": "From rows to summaries",
+    "section": "",
+    "text": "Typical values: mean and median\nA table of 8,723 guest stays doesn’t tell anyone much on its own. Marketers rarely care about any one row. They want to know about groups: which booking site brings in the most valuable stays, which months fill up, which kind of guest rates a home highest. Turning many rows into a few numbers per group is the core move of descriptive analytics, and you will use it in almost every analysis this semester.\nBefore summarizing anything in R, you have to decide which number to summarize with. The two most common choices are the mean (add everything up and divide by the count) and the median (the middle value once everything is sorted).\nFor Grackle stays, the mean revenue per stay is $705 and the median is $418. Why the gap? A few long, expensive stays (the largest is $13,335) pull the mean upward. The median doesn’t move when the biggest values get bigger. In fact, 71% of stays bring in less than the mean.\nMarketing data is full of measures like this: spending per customer, orders per year, time on site. A few heavy users stretch out the top end. A useful rule of thumb:\nNeither one is the “right” number in general. They answer different questions.\nTipCheck your understanding\n\n\n\n\nYou expect 500 stays next quarter. Which number do you multiply by 500 to estimate total revenue?\n\nThe mean revenue per stay\nThe median revenue per stay\nThe largest revenue from one stay\nThe number of stays last quarter\n\n\nMean × count = total. The median describes a typical stay, but it won’t add up to the total when a few stays are very large.\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 3: Choosing Rows and Summarizing by Group",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>From rows to summaries</span>"
+    ]
+  },
+  {
+    "objectID": "reading03/pages/02-from-rows-to-summaries.html#typical-values-mean-and-median",
+    "href": "reading03/pages/02-from-rows-to-summaries.html#typical-values-mean-and-median",
+    "title": "From rows to summaries",
+    "section": "",
+    "text": "To describe a typical customer (“what does a normal stay look like?”), use the median.\nTo plan totals (“if we host 1,000 stays next quarter, how much revenue is that?”), use the mean, because mean × count = total.",
+    "crumbs": [
+      "Reading 3: Choosing Rows and Summarizing by Group",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>From rows to summaries</span>"
+    ]
+  },
+  {
+    "objectID": "reading03/pages/02-from-rows-to-summaries.html#summarize-many-rows-in-one-row-out",
+    "href": "reading03/pages/02-from-rows-to-summaries.html#summarize-many-rows-in-one-row-out",
+    "title": "From rows to summaries",
+    "section": "summarize(): many rows in, one row out",
+    "text": "summarize(): many rows in, one row out\nsummarize() takes a whole table and collapses it into a single row of summary numbers. Inside the parentheses, you give each new number a name, then say how to calculate it:\n\ngrackle_stays |&gt;\n  summarize(avg_revenue = mean(revenue))\n\n# A tibble: 1 × 1\n  avg_revenue\n        &lt;dbl&gt;\n1        705.\n\n\nRead it as: “Take grackle_stays, then summarize it into a column called avg_revenue, equal to the mean of revenue.” The name on the left is yours to choose. The function on the right does the work.\nYou can ask for several numbers at once by separating them with commas. n() counts rows and doesn’t need a column:\n\ngrackle_stays |&gt;\n  summarize(avg_revenue = mean(revenue),\n            median_revenue = median(revenue),\n            n_stays = n())\n\n# A tibble: 1 × 3\n  avg_revenue median_revenue n_stays\n        &lt;dbl&gt;          &lt;dbl&gt;   &lt;int&gt;\n1        705.            418    8723\n\n\n\nMissing values\nNot every guest leaves a rating, so rating has missing values (NA). Watch what happens:\n\ngrackle_stays |&gt;\n  summarize(avg_rating = mean(rating))\n\n# A tibble: 1 × 1\n  avg_rating\n       &lt;dbl&gt;\n1         NA\n\n\nR refuses to guess, so one missing value makes the whole average NA. Adding na.rm = TRUE (“remove the NAs”) tells R to skip them:\n\ngrackle_stays |&gt;\n  summarize(avg_rating = mean(rating, na.rm = TRUE))\n\n# A tibble: 1 × 1\n  avg_rating\n       &lt;dbl&gt;\n1       4.75\n\n\n\n\n\n\n\n\nWarningsummarize() is not summary()\n\n\n\nBase R has a different function, summary(), that prints a quick overview of a column. It looks similar but works differently. In this course, summarize() (with a z) is the one you’ll use.\n\n\n\n\n\n\n\n\n\nTipCheck your understanding\n\n\n\n\nsummarize(avg_rating = mean(rating)) returns NA. What’s the most likely reason?\n\nEvery rating is missing\nAt least one rating is missing, and R won’t average around it unless you add na.rm = TRUE\nrating is stored as text\nYou need summary() instead\n\n\nOne missing value makes the whole mean NA. na.rm = TRUE tells R to skip the missing ones.\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 3: Choosing Rows and Summarizing by Group",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>From rows to summaries</span>"
+    ]
+  },
+  {
+    "objectID": "reading03/pages/03-summarizing-by-group.html",
+    "href": "reading03/pages/03-summarizing-by-group.html",
+    "title": "Summarizing by group",
+    "section": "",
+    "text": "group_by() + summarize(): one row per group\nOne overall average hides differences between segments. group_by() tells R to split the table into groups so that the next step happens once per group. On its own, group_by() doesn’t change any numbers. It only marks the table as grouped. Combine it with summarize() and you get one row per group:\ngrackle_stays |&gt;\n  group_by(booking_site) |&gt;\n  summarize(avg_revenue = mean(revenue))\n\n# A tibble: 3 × 2\n  booking_site avg_revenue\n  &lt;chr&gt;              &lt;dbl&gt;\n1 Airbnb              703.\n2 Direct              735.\n3 Vrbo                683.\nNow there’s a story: Direct stays bring in the most revenue per stay, and Vrbo stays bring in the least. The gap is $52 per stay. The overall average from the previous section blended all of these together.\nTipCheck your understanding\n\n\n\n\nYou run grackle_stays |&gt; group_by(booking_site) with nothing after it. What changes?\n\nYou get one row per booking site\nThe table is marked as grouped, but its numbers don’t change until a step like summarize() comes next\nThe rows are sorted by booking site\nRows with missing booking sites are dropped\n\n\ngroup_by() sets up the groups. The next step, usually summarize(), is what runs once per group.\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 3: Choosing Rows and Summarizing by Group",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Summarizing by group</span>"
+    ]
+  },
+  {
+    "objectID": "reading03/pages/03-summarizing-by-group.html#change-one-thing-at-a-time",
+    "href": "reading03/pages/03-summarizing-by-group.html#change-one-thing-at-a-time",
+    "title": "Summarizing by group",
+    "section": "Change one thing at a time",
+    "text": "Change one thing at a time\nThe best way to understand group_by() is to change one piece and watch what happens. Here is the same code with month in place of booking_site:\n\ngrackle_stays |&gt;\n  group_by(month) |&gt;\n  summarize(avg_revenue = mean(revenue))\n\n# A tibble: 12 × 2\n   month avg_revenue\n   &lt;dbl&gt;       &lt;dbl&gt;\n 1     1        727.\n 2     2        654.\n 3     3        770.\n 4     4        704.\n 5     5        708.\n 6     6        658.\n 7     7        681.\n 8     8        672.\n 9     9        716.\n10    10        724.\n11    11        749.\n12    12        629.\n\n\nCompare the two outputs. The summarize() line didn’t change, so the summary column is still avg_revenue. What changed is the first column and the number of rows. There is one row for each value of the grouping variable: 12 months, 12 rows.\nYou can also group by two variables. Then you get one row for every combination that appears in the data:\n\ngrackle_stays |&gt;\n  group_by(booking_site, month) |&gt;\n  summarize(avg_revenue = mean(revenue))\n\n# A tibble: 36 × 3\n# Groups:   booking_site [3]\n   booking_site month avg_revenue\n   &lt;chr&gt;        &lt;dbl&gt;       &lt;dbl&gt;\n 1 Airbnb           1        749.\n 2 Airbnb           2        608.\n 3 Airbnb           3        791.\n 4 Airbnb           4        718.\n 5 Airbnb           5        742.\n 6 Airbnb           6        624.\n 7 Airbnb           7        673.\n 8 Airbnb           8        733.\n 9 Airbnb           9        705.\n10 Airbnb          10        699.\n# ℹ 26 more rows\n\n\n3 booking sites × 12 months gives 36 rows. R prints only the first 10, and the line at the bottom tells you how many more there are. Before you run any grouped summary, try to predict how many rows you’ll get. If the output surprises you, the grouping isn’t what you think it is.\n\n\n\n\n\n\n\nTipCheck your understanding\n\n\n\n\nmonth has 12 values. How many rows does group_by(month) |&gt; summarize(avg_revenue = mean(revenue)) return, if every month has stays?\n\n1\n3\n12\nAs many rows as there are stays\n\n\nOne row per value of the grouping variable: 12 months, 12 rows.\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 3: Choosing Rows and Summarizing by Group",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Summarizing by group</span>"
+    ]
+  },
+  {
+    "objectID": "reading03/pages/03-summarizing-by-group.html#sort-to-see-the-story",
+    "href": "reading03/pages/03-summarizing-by-group.html#sort-to-see-the-story",
+    "title": "Summarizing by group",
+    "section": "Sort to see the story",
+    "text": "Sort to see the story\nA grouped summary is easier to read when it’s sorted. arrange() sorts by a column, from lowest to highest. Wrap the column in desc() to sort from highest to lowest:\n\ngrackle_stays |&gt;\n  group_by(booking_site) |&gt;\n  summarize(avg_revenue = mean(revenue),\n            n_stays = n()) |&gt;\n  arrange(desc(avg_revenue))\n\n# A tibble: 3 × 3\n  booking_site avg_revenue n_stays\n  &lt;chr&gt;              &lt;dbl&gt;   &lt;int&gt;\n1 Direct              735.    1632\n2 Airbnb              703.    5044\n3 Vrbo                683.    2047\n\n\nWhen you read a sorted summary like a marketer, ask three questions:\n\nWho is on top, and who is at the bottom? That’s the headline.\nHow big is the gap? A $5 difference and a $500 difference lead to very different decisions.\nHow many rows sit behind each average? That’s why n_stays is in the table. An average built from 4 stays can swing a lot from one guest. An average built from 400 is much more stable.\n\n\n\n\n\n\n\n\nTipCheck your understanding\n\n\n\n\nAfter arrange(desc(avg_revenue)), which row comes first?\n\nThe group with the highest average revenue\nThe group with the lowest average revenue\nThe group with the most rows\nThe groups in alphabetical order\n\n\ndesc() sorts from highest to lowest, so the top row is the headline.\n\n\nPractice only, not graded. Tap an answer to check it.\n\n\n\n\n\n\n\n\n\n\nImportantGraded reading quiz\n\n\n\nThe graded quiz for this reading is in Canvas. It covers the same ideas as the practice questions above, with different questions. Take it before Meeting 5.\nQuiz link coming soon.\n\n\n\n\n\n\n\n\n\nImportantIn class\n\n\n\nIn Meeting 6, we’ll use these same verbs on the Austin Airbnb listings to compare neighborhoods and room types.",
+    "crumbs": [
+      "Reading 3: Choosing Rows and Summarizing by Group",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Summarizing by group</span>"
+    ]
+  },
+  {
+    "objectID": "reading03/pages/04-notebook-drills.html#drill-1.-select-one-column",
+    "href": "reading03/pages/04-notebook-drills.html#drill-1.-select-one-column",
+    "title": "Notebook drills",
+    "section": "Drill 1. select() one column",
+    "text": "Drill 1. select() one column\ngrackle_stays |&gt;\n  select(___)\n\nKeep the stay_id column.\nKeep the booking_site column.\nKeep the revenue column.",
+    "crumbs": [
+      "Reading 3: Choosing Rows and Summarizing by Group",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading03/pages/04-notebook-drills.html#drill-2.-select-two-columns",
+    "href": "reading03/pages/04-notebook-drills.html#drill-2.-select-two-columns",
+    "title": "Notebook drills",
+    "section": "Drill 2. select() two columns",
+    "text": "Drill 2. select() two columns\ngrackle_stays |&gt;\n  select(___, ___)\n\nKeep stay_id and revenue.\nKeep booking_site and revenue.",
+    "crumbs": [
+      "Reading 3: Choosing Rows and Summarizing by Group",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading03/pages/04-notebook-drills.html#drill-3.-filter-with-and-a-number",
+    "href": "reading03/pages/04-notebook-drills.html#drill-3.-filter-with-and-a-number",
+    "title": "Notebook drills",
+    "section": "Drill 3. filter() with == and a number",
+    "text": "Drill 3. filter() with == and a number\ngrackle_stays |&gt;\n  filter(___ == ___)\n\nKeep the rows where month is 1.\nKeep the rows where month is 2.\nKeep the rows where nights is 3.",
+    "crumbs": [
+      "Reading 3: Choosing Rows and Summarizing by Group",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading03/pages/04-notebook-drills.html#drill-4.-filter-with-and-text",
+    "href": "reading03/pages/04-notebook-drills.html#drill-4.-filter-with-and-text",
+    "title": "Notebook drills",
+    "section": "Drill 4. filter() with == and text",
+    "text": "Drill 4. filter() with == and text\ngrackle_stays |&gt;\n  filter(booking_site == \"___\")\n\nKeep the rows where booking_site is Airbnb.\nKeep the rows where booking_site is Vrbo.\nKeep the rows where booking_site is Direct.",
+    "crumbs": [
+      "Reading 3: Choosing Rows and Summarizing by Group",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading03/pages/04-notebook-drills.html#drill-5.-filter-with-and",
+    "href": "reading03/pages/04-notebook-drills.html#drill-5.-filter-with-and",
+    "title": "Notebook drills",
+    "section": "Drill 5. filter() with < and >",
+    "text": "Drill 5. filter() with &lt; and &gt;\ngrackle_stays |&gt;\n  filter(___ &lt; ___)\n\nKeep the rows where nights is under 3.\nKeep the rows where revenue is over 1000.",
+    "crumbs": [
+      "Reading 3: Choosing Rows and Summarizing by Group",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading03/pages/04-notebook-drills.html#drill-6.-filter-with-in",
+    "href": "reading03/pages/04-notebook-drills.html#drill-6.-filter-with-in",
+    "title": "Notebook drills",
+    "section": "Drill 6. filter() with %in%",
+    "text": "Drill 6. filter() with %in%\ngrackle_stays |&gt;\n  filter(___ %in% c(___))\n\nKeep the rows where month is 6, 7, or 8.\nKeep the rows where month is 12, 1, or 2.",
+    "crumbs": [
+      "Reading 3: Choosing Rows and Summarizing by Group",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading03/pages/04-notebook-drills.html#drill-7.-filter-with",
+    "href": "reading03/pages/04-notebook-drills.html#drill-7.-filter-with",
+    "title": "Notebook drills",
+    "section": "Drill 7. filter() with &",
+    "text": "Drill 7. filter() with &\ngrackle_stays |&gt;\n  filter(___ == ___ & ___ &gt; ___)\n\nKeep the rows where booking_site is Direct and revenue is over 1000.\nKeep the rows where booking_site is Vrbo and revenue is over 1000.",
+    "crumbs": [
+      "Reading 3: Choosing Rows and Summarizing by Group",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading03/pages/04-notebook-drills.html#drill-8.-filter-and-then-select",
+    "href": "reading03/pages/04-notebook-drills.html#drill-8.-filter-and-then-select",
+    "title": "Notebook drills",
+    "section": "Drill 8. filter(), and then select()",
+    "text": "Drill 8. filter(), and then select()\ngrackle_stays |&gt;\n  filter(___) |&gt;\n  select(___, ___)\n\nKeep the rows where month is 3, and then keep stay_id and revenue.\nKeep the rows where month is 10, and then keep stay_id and revenue.",
+    "crumbs": [
+      "Reading 3: Choosing Rows and Summarizing by Group",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading03/pages/04-notebook-drills.html#drill-9.-summarize-with-mean",
+    "href": "reading03/pages/04-notebook-drills.html#drill-9.-summarize-with-mean",
+    "title": "Notebook drills",
+    "section": "Drill 9. summarize() with mean()",
+    "text": "Drill 9. summarize() with mean()\ngrackle_stays |&gt;\n  summarize(avg____ = mean(___))\n\nFind the average revenue.\nFind the average nights.",
+    "crumbs": [
+      "Reading 3: Choosing Rows and Summarizing by Group",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading03/pages/04-notebook-drills.html#drill-10.-summarize-with-median",
+    "href": "reading03/pages/04-notebook-drills.html#drill-10.-summarize-with-median",
+    "title": "Notebook drills",
+    "section": "Drill 10. summarize() with median()",
+    "text": "Drill 10. summarize() with median()\ngrackle_stays |&gt;\n  summarize(median____ = median(___))\nNext to the revenue rung, write which describes a typical stay better, the mean or the median, and why.\n\nFind the median revenue.\nFind the median nights.",
+    "crumbs": [
+      "Reading 3: Choosing Rows and Summarizing by Group",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading03/pages/04-notebook-drills.html#drill-11.-skip-missing-values",
+    "href": "reading03/pages/04-notebook-drills.html#drill-11.-skip-missing-values",
+    "title": "Notebook drills",
+    "section": "Drill 11. Skip missing values",
+    "text": "Drill 11. Skip missing values\ngrackle_stays |&gt;\n  summarize(___ = ___(rating, na.rm = TRUE))\n\nFind the average rating, skipping missing values.",
+    "crumbs": [
+      "Reading 3: Choosing Rows and Summarizing by Group",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading03/pages/04-notebook-drills.html#drill-12.-group_by-summarize",
+    "href": "reading03/pages/04-notebook-drills.html#drill-12.-group_by-summarize",
+    "title": "Notebook drills",
+    "section": "Drill 12. group_by() + summarize()",
+    "text": "Drill 12. group_by() + summarize()\ngrackle_stays |&gt;\n  group_by(___) |&gt;\n  summarize(avg_revenue = mean(revenue))\nBefore each rung, write how many rows you expect.\n\nFind the average revenue for each booking_site.\nFind the average revenue for each month.\nFind the average nights for each booking_site.",
+    "crumbs": [
+      "Reading 3: Choosing Rows and Summarizing by Group",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading03/pages/04-notebook-drills.html#drill-13.-count-with-n-n",
+    "href": "reading03/pages/04-notebook-drills.html#drill-13.-count-with-n-n",
+    "title": "Notebook drills",
+    "section": "Drill 13. Count with n = n()",
+    "text": "Drill 13. Count with n = n()\ngrackle_stays |&gt;\n  group_by(___) |&gt;\n  summarize(n = n())\nBefore each rung, write how many rows you expect.\n\nCount the stays for each booking_site.\nCount the stays for each month.\nCount the stays for each combination of booking_site and month.",
+    "crumbs": [
+      "Reading 3: Choosing Rows and Summarizing by Group",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading03/pages/04-notebook-drills.html#drill-14.-sort-with-arrangedesc",
+    "href": "reading03/pages/04-notebook-drills.html#drill-14.-sort-with-arrangedesc",
+    "title": "Notebook drills",
+    "section": "Drill 14. Sort with arrange(desc())",
+    "text": "Drill 14. Sort with arrange(desc())\ngrackle_stays |&gt;\n  group_by(___) |&gt;\n  summarize(___) |&gt;\n  arrange(desc(___))\n\nCount the stays for each booking_site, sorted from most to fewest.\nCount the stays for each month, sorted from most to fewest.\nFind the average revenue for each month, sorted from highest to lowest.",
+    "crumbs": [
+      "Reading 3: Choosing Rows and Summarizing by Group",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading06/pages/01-comparing-groups-and-making-segments.html",
+    "href": "reading06/pages/01-comparing-groups-and-making-segments.html",
+    "title": "Comparing groups and making segments",
+    "section": "",
+    "text": "Compare the groups you already have\nThis reading starts the second part of the course. So far you’ve described Grackle’s business: what a typical stay brings in, which channels win clients, how big the portfolio is. Now the question turns to why: why some homes earn more than others, and why some owners stay with Grackle for years while others leave after one. That’s diagnostic analytics. It starts with comparing groups (Meeting 11), and it soon needs data from more than one table (Meeting 12).\nThe simplest diagnostic move is one you already know from Meeting 6: group_by() plus summarize(), on a column that already splits the data into groups. grackle_homes has one row per home Grackle manages, and its room_type column says whether the guest gets the whole home or a private room:\ngrackle_homes |&gt;\n  group_by(room_type) |&gt;\n  summarize(n = n(),\n            median_price = median(nightly_price))\n\n# A tibble: 2 × 3\n  room_type           n median_price\n  &lt;chr&gt;           &lt;int&gt;        &lt;dbl&gt;\n1 Entire home/apt   405         239 \n2 Private room        7         154.\nPrivate rooms charge less per night, which is no surprise. The more important number is in the n column: only 7 of Grackle’s homes are private rooms. A median from 7 homes can move a lot if one owner changes their price, so treat it as a hint, not a finding. Always report n next to a group’s average, so whoever reads your table can tell a solid number from a shaky one.\nTipCheck your understanding\n\n\n\n\nYou compare average stay revenue across booking sites. What should every row of your table also show?\n\nThe highest revenue in each group\nHow many stays (n) sit behind each average\nThe overall average for all stays\nThe name of the analyst\n\n\nAn average means more when the reader can see how many rows it came from. Small groups get flagged right away.\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 6: Comparing Groups and Joining Tables",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Comparing groups and making segments</span>"
+    ]
+  },
+  {
+    "objectID": "reading06/pages/01-comparing-groups-and-making-segments.html#make-your-own-segments",
+    "href": "reading06/pages/01-comparing-groups-and-making-segments.html#make-your-own-segments",
+    "title": "Comparing groups and making segments",
+    "section": "Make your own segments",
+    "text": "Make your own segments\nOften the groups you want don’t exist yet. grackle_homes has accommodates, how many guests a home sleeps, as a number from 1 to 16. Grouping by every value would give a row for each number, which is too many to compare. Instead, make a few segments with case_when(), which you first used in Meeting 7:\n\nhome_sizes &lt;- grackle_homes |&gt;\n  mutate(size = case_when(\n    accommodates &lt;= 2 ~ \"Small\",\n    accommodates &lt;= 4 ~ \"Medium\",\n    accommodates &gt;= 5 ~ \"Large\"\n  ))\n\nRead it out loud: “If the home sleeps 2 or fewer, call it Small. Otherwise, if it sleeps 4 or fewer, Medium. Otherwise, if it sleeps 5 or more, Large.” case_when() checks the conditions from the top down, and the first one that’s true wins. That’s why the Medium line doesn’t need to say “more than 2.”\nBefore using a new segment, count it. If any home slipped through all three conditions, it would show up as NA:\n\nhome_sizes |&gt;\n  group_by(size) |&gt;\n  summarize(n = n())\n\n# A tibble: 3 × 2\n  size       n\n  &lt;chr&gt;  &lt;int&gt;\n1 Large    174\n2 Medium   170\n3 Small     68\n\n\nThree segments, no NA, and the counts add up to all 412 homes. The cutoffs (2 and 4) were a judgment call, and that’s normal: a manual segment is only as good as the reasoning behind its cutoffs. Grackle’s own price_tier column is a manual segment too, built the same way from price: under about $179 a night is Budget, about $286 and up is Luxury, and Mid is in between.\n\n\n\n\n\n\n\nTipCheck your understanding\n\n\n\n\nIn case_when(accommodates &lt;= 2 ~ \"Small\", accommodates &lt;= 4 ~ \"Medium\", accommodates &gt;= 5 ~ \"Large\"), which label does a home that sleeps 2 get?\n\n“Small”, because case_when() uses the first condition that’s true\n“Medium”, because 2 is also 4 or fewer\nBoth “Small” and “Medium”\nNA\n\n\ncase_when() checks conditions from the top down and stops at the first true one.\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 6: Comparing Groups and Joining Tables",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Comparing groups and making segments</span>"
+    ]
+  },
+  {
+    "objectID": "reading06/pages/01-comparing-groups-and-making-segments.html#is-the-segment-worth-anything",
+    "href": "reading06/pages/01-comparing-groups-and-making-segments.html#is-the-segment-worth-anything",
+    "title": "Comparing groups and making segments",
+    "section": "Is the segment worth anything?",
+    "text": "Is the segment worth anything?\nA segment is only useful if its groups differ on something besides the thing that defines them. Large homes sleeping more guests isn’t a finding; that’s the definition. So compare the sizes on something else, like price:\n\nhome_sizes |&gt;\n  group_by(size) |&gt;\n  summarize(n = n(),\n            median_price = median(nightly_price)) |&gt;\n  arrange(median_price)\n\n# A tibble: 3 × 3\n  size       n median_price\n  &lt;chr&gt;  &lt;int&gt;        &lt;dbl&gt;\n1 Small     68         144.\n2 Medium   170         234 \n3 Large    174         267.\n\n\n\n\n\n\n\n\n\n\n\nSmall homes charge a median of $144 a night, far below Medium at $234. The step up to Large ($267) is much smaller. For pricing, the line between Small and Medium tells Grackle more than the line between Medium and Large. Two checks to run on any segment:\n\nDoes it differ on something that matters, other than its own definition?\nIs each group big enough to trust? Here every size has at least 68 homes, so the medians are fairly solid.\n\nPrice is only what a home charges, though. Whether a home actually earns more, or whether its owner stays with Grackle longer, is recorded in other tables. Answering those questions takes a join.\n\n\n\n\n\n\n\nTipCheck your understanding\n\n\n\n\nWhich pair of questions should you ask about any new segment?\n\nIs it alphabetical? Is it colorful?\nDoes it differ on something besides its own definition? Is each group big enough to trust?\nDoes it have exactly three groups? Are the cutoffs round numbers?\nDid a computer pick the cutoffs? Is it saved?\n\n\nA useful segment tells you something new, and each of its groups has enough rows behind it to trust the numbers.\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 6: Comparing Groups and Joining Tables",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Comparing groups and making segments</span>"
+    ]
+  },
+  {
+    "objectID": "reading06/pages/02-joining-grackle-s-tables.html",
+    "href": "reading06/pages/02-joining-grackle-s-tables.html",
+    "title": "Joining Grackle’s tables",
+    "section": "",
+    "text": "Why data lives in pieces\nSo far, every analysis in this course has used one table. Real company data almost never fits in one. Grackle keeps four tables, each describing a different thing:\nA join puts two tables side by side by matching rows on a column they share. It’s how you answer questions that cross tables, like whether owners of some kinds of homes stay with Grackle longer.\nWhy not keep everything in one giant table? Imagine writing each channel’s leads and spend onto every guest stay. The same few numbers would repeat thousands of times, and fixing one of them would mean fixing thousands of rows. Keeping each kind of thing in its own table means each fact is stored once.\nThe tables connect through keys: columns that identify which row in one table goes with which row in another. Here, client_id connects stays to clients, listing_id connects clients to their homes, and channel connects clients to channels. Before any join, find the key and check that both tables really have it.\nTipCheck your understanding\n\n\n\n\nAn online store has an orders table (one row per order) and a customers table (one row per customer). Which column would you use to join them?\n\norder_date\norder_total\ncustomer_id\nproduct_name\n\n\nA key identifies which row in one table goes with which row in the other. Each order belongs to one customer, so customer_id connects them.\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 6: Comparing Groups and Joining Tables",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Joining Grackle's tables</span>"
+    ]
+  },
+  {
+    "objectID": "reading06/pages/02-joining-grackle-s-tables.html#one-to-one-clients-and-homes",
+    "href": "reading06/pages/02-joining-grackle-s-tables.html#one-to-one-clients-and-homes",
+    "title": "Joining Grackle’s tables",
+    "section": "One-to-one: clients and homes",
+    "text": "One-to-one: clients and homes\nEach client owns exactly one home, and each home belongs to exactly one client. That’s a one-to-one (1:1) relationship.\nBefore you run a join, predict how many rows you’ll get. left_join() keeps every row of the table on the left and adds the matching columns from the table on the right. Here, every client finds exactly one home, so the result should have one row per client: 412.\n\nclient_homes &lt;- grackle_clients |&gt;\n  left_join(grackle_homes, by = \"listing_id\")\n\nclient_homes |&gt;\n  select(client_id, listing_id, channel, room_type, price_tier)\n\n# A tibble: 412 × 5\n   client_id listing_id channel     room_type       price_tier\n   &lt;chr&gt;     &lt;chr&gt;      &lt;chr&gt;       &lt;chr&gt;           &lt;chr&gt;     \n 1 C001      L10919     Social ads  Entire home/apt Budget    \n 2 C002      L02534     Referral    Entire home/apt Mid       \n 3 C003      L00316     Search ads  Entire home/apt Mid       \n 4 C004      L04674     Search ads  Entire home/apt Luxury    \n 5 C005      L02793     Direct mail Entire home/apt Luxury    \n 6 C006      L06228     Direct mail Entire home/apt Luxury    \n 7 C007      L05350     Search ads  Entire home/apt Luxury    \n 8 C008      L09814     Social ads  Entire home/apt Budget    \n 9 C009      L03863     Social ads  Entire home/apt Budget    \n10 C010      L00597     Search ads  Entire home/apt Luxury    \n# ℹ 402 more rows\n\n\nRead it as: “Take grackle_clients, then join grackle_homes to it, matching on listing_id.” The client columns come first, then the home’s columns are added on the right. Count the rows to check your prediction:\n\nclient_homes |&gt;\n  summarize(n = n())\n\n# A tibble: 1 × 1\n      n\n  &lt;int&gt;\n1   412\n\n\nSame number of rows as grackle_clients, just as predicted.\nHere is what the join did with the first few clients. Each line connects a client to the one home with the same listing_id:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTipCheck your understanding\n\n\n\n\nWhich pair of tables is most likely one-to-one (1:1)?\n\nCustomers and their orders\nCustomers and their account settings, with exactly one settings record per customer\nProducts and the reviews written about them\nStores and the sales made at each store\n\n\nIn a 1:1 relationship, each row matches exactly one row on the other side. The others are many:1: one customer has many orders, one product has many reviews.\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 6: Comparing Groups and Joining Tables",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Joining Grackle's tables</span>"
+    ]
+  },
+  {
+    "objectID": "reading06/pages/02-joining-grackle-s-tables.html#many-to-one-stays-and-clients",
+    "href": "reading06/pages/02-joining-grackle-s-tables.html#many-to-one-stays-and-clients",
+    "title": "Joining Grackle’s tables",
+    "section": "Many-to-one: stays and clients",
+    "text": "Many-to-one: stays and clients\nEach client’s home has many stays, but each stay belongs to one client. That’s a many-to-one (many:1) relationship. Put the “many” table on the left:\n\nstay_clients &lt;- grackle_stays |&gt;\n  left_join(grackle_clients, by = \"client_id\")\n\nstay_clients |&gt;\n  summarize(n = n())\n\n# A tibble: 1 × 1\n      n\n  &lt;int&gt;\n1  8723\n\n\nThe result has one row per stay, 8,723, not one per client. Every stay finds its client, and the client’s details are copied onto each of its stays. Here it is as a picture, with three stays from each of two clients:\n\n\n\n\n\n\n\n\n\nSeveral lines meet at each client. That is what many:1 looks like. Now look at one client in the joined data:\n\nstay_clients |&gt;\n  filter(client_id == \"C272\") |&gt;\n  select(stay_id, client_id, revenue, plan, fee_rate)\n\n# A tibble: 124 × 5\n   stay_id client_id revenue plan         fee_rate\n   &lt;chr&gt;   &lt;chr&gt;       &lt;dbl&gt; &lt;chr&gt;           &lt;dbl&gt;\n 1 S00013  C272          164 Listing only     0.12\n 2 S00150  C272          356 Listing only     0.12\n 3 S00320  C272          172 Listing only     0.12\n 4 S00379  C272          192 Listing only     0.12\n 5 S00412  C272          231 Listing only     0.12\n 6 S00446  C272          170 Listing only     0.12\n 7 S00457  C272         1365 Listing only     0.12\n 8 S00539  C272          238 Listing only     0.12\n 9 S00546  C272          237 Listing only     0.12\n10 S00706  C272          189 Listing only     0.12\n# ℹ 114 more rows\n\n\nThe same plan and fee_rate show up on every row. That repetition is correct: each stay now carries the details of the client it belongs to, so you can group stays by plan or channel. Just don’t add up a client column after a many:1 join. Summing fee_rate here would count each client’s fee once per stay.\n\n\n\n\n\n\n\nTipCheck your understanding\n\n\n\n\nYou run orders |&gt; left_join(customers, by = \"customer_id\") with 5,000 orders and 800 customers. Every order matches a customer. How many rows do you get?\n\n800\n5,000\n5,800\n4,000,000\n\n\nleft_join() keeps one row for each row of the left table. Each order picks up its customer’s details, so you get one row per order.\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 6: Comparing Groups and Joining Tables",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Joining Grackle's tables</span>"
+    ]
+  },
+  {
+    "objectID": "reading06/pages/03-checking-and-using-a-join.html",
+    "href": "reading06/pages/03-checking-and-using-a-join.html",
+    "title": "Checking and using a join",
+    "section": "",
+    "text": "When rows don’t match\nClients connect to channels many:1: many clients came through each channel. Join them, then always check for rows that didn’t find a match:\nclient_channels &lt;- grackle_clients |&gt;\n  left_join(grackle_channels, by = \"channel\")\n\nclient_channels |&gt;\n  summarize(n_rows = n(),\n            no_match = sum(is.na(leads)))\n\n# A tibble: 1 × 2\n  n_rows no_match\n   &lt;int&gt;    &lt;int&gt;\n1    412        4\nAll 412 clients are still there, because left_join() never drops a row from the left table. But 4 of them have NA for leads and spend. Which ones?\nclient_channels |&gt;\n  filter(is.na(leads)) |&gt;\n  select(client_id, channel, leads, spend)\n\n# A tibble: 4 × 4\n  client_id channel       leads spend\n  &lt;chr&gt;     &lt;chr&gt;         &lt;dbl&gt; &lt;dbl&gt;\n1 C134      Partner event    NA    NA\n2 C238      Partner event    NA    NA\n3 C320      Partner event    NA    NA\n4 C411      Partner event    NA    NA\nThese clients came from Partner event, a channel that isn’t in the grackle_channels table. The NA means “no match,” not zero. Grackle didn’t record that channel’s leads or spend, which is different from spending nothing on it.\ninner_join() would have kept only the rows that match, dropping these clients without any warning. The two joins keep different rows:\nThat’s why a left join plus a quick NA count is the safer habit: problems show up in front of you instead of quietly disappearing.\nTipCheck your understanding\n\n\n\n\nAfter a left_join(), 12 rows have NA in all the columns that came from the right-hand table. What should you do first?\n\nDelete those 12 rows\nReplace the NAs with 0\nLook at which key values those rows have, to see why they didn’t match\nRerun it with inner_join() so the NAs go away\n\n\nNA after a join means no match was found. Find out why (a typo, a missing category, a different spelling) before deciding what to do. Deleting or zeroing them hides the problem.\n\n\nPractice only, not graded. Tap an answer to check it.",
+    "crumbs": [
+      "Reading 6: Comparing Groups and Joining Tables",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Checking and using a join</span>"
+    ]
+  },
+  {
+    "objectID": "reading06/pages/03-checking-and-using-a-join.html#answering-a-question-neither-table-can",
+    "href": "reading06/pages/03-checking-and-using-a-join.html#answering-a-question-neither-table-can",
+    "title": "Checking and using a join",
+    "section": "Answering a question neither table can",
+    "text": "Answering a question neither table can\nHere’s why joins matter. grackle_clients knows how long each owner has been with Grackle, but not what kind of home they own. grackle_homes knows the price tier, but not how long the owner stayed. Join them, and you can ask whether owners of some kinds of homes stay longer:\n\ngrackle_clients |&gt;\n  left_join(grackle_homes, by = \"listing_id\") |&gt;\n  group_by(price_tier) |&gt;\n  summarize(n_clients = n(),\n            median_years = median(years_with_grackle)) |&gt;\n  arrange(median_years)\n\n# A tibble: 3 × 3\n  price_tier n_clients median_years\n  &lt;chr&gt;          &lt;int&gt;        &lt;dbl&gt;\n1 Luxury           156            1\n2 Budget           123            2\n3 Mid              133            3\n\n\n\n\n\n\n\n\n\n\n\nLuxury clients have been with Grackle a median of 1 year, while Mid clients have stayed a median of 3. That’s a diagnostic finding: it doesn’t say why yet, but it tells Grackle where to look.\n\n\n\n\n\n\n\nTipCheck your understanding\n\n\n\n\ncustomers has each customer’s signup year. orders has each order’s total. Which question needs a join?\n\nHow many customers signed up each year?\nWhat is the average order total?\nDo customers who signed up in 2024 spend more per order than earlier customers?\nHow many orders were placed in total?\n\n\nThe question mixes a customer fact (signup year) with an order fact (order total), so you need both tables. The others need only one table.\n\n\nPractice only, not graded. Tap an answer to check it.\n\n\n\n\n\n\n\n\n\n\nImportantGraded reading quiz\n\n\n\nThe graded quiz for this reading is in Canvas. It covers the same ideas as the practice questions above, with different questions. Take it before Meeting 11.\nQuiz link coming soon.\n\n\n\n\n\n\n\n\n\nImportantIn class\n\n\n\nIn Meeting 12, you’ll join Grackle’s clients to the Austin listings, predicting the row count before each join. Meeting 13 is your team’s project join day.",
+    "crumbs": [
+      "Reading 6: Comparing Groups and Joining Tables",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Checking and using a join</span>"
+    ]
+  },
+  {
+    "objectID": "reading06/pages/04-notebook-drills.html#drill-1.-compare-groups-with-n",
+    "href": "reading06/pages/04-notebook-drills.html#drill-1.-compare-groups-with-n",
+    "title": "Notebook drills",
+    "section": "Drill 1. Compare groups, with n",
+    "text": "Drill 1. Compare groups, with n\ngrackle_homes |&gt;\n  group_by(___) |&gt;\n  summarize(n = n(),\n            median_price = median(nightly_price))\n\nFor each room_type, count the homes and find the median nightly_price.\nFor each price_tier, count the homes and find the median nightly_price.\nFor each bedrooms, count the homes and find the median nightly_price.",
+    "crumbs": [
+      "Reading 6: Comparing Groups and Joining Tables",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading06/pages/04-notebook-drills.html#drill-2.-two-segments-with-case_when-then-count",
+    "href": "reading06/pages/04-notebook-drills.html#drill-2.-two-segments-with-case_when-then-count",
+    "title": "Notebook drills",
+    "section": "Drill 2. Two segments with case_when(), then count",
+    "text": "Drill 2. Two segments with case_when(), then count\ngrackle_homes |&gt;\n  mutate(___ = case_when(\n    ___ &lt;= ___ ~ \"___\",\n    ___ &gt; ___ ~ \"___\"\n  )) |&gt;\n  group_by(___) |&gt;\n  summarize(n = n())\n\nMake size: accommodates 4 or fewer is Small, more is Large. Count each.\nMake beds: bedrooms 2 or fewer is Few, more is Many. Count each.\nMake price_group: nightly_price 200 or less is Low, more is High. Count each.",
+    "crumbs": [
+      "Reading 6: Comparing Groups and Joining Tables",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading06/pages/04-notebook-drills.html#drill-3.-three-segments-with-case_when-then-count",
+    "href": "reading06/pages/04-notebook-drills.html#drill-3.-three-segments-with-case_when-then-count",
+    "title": "Notebook drills",
+    "section": "Drill 3. Three segments with case_when(), then count",
+    "text": "Drill 3. Three segments with case_when(), then count\ngrackle_homes |&gt;\n  mutate(___ = case_when(\n    ___ &lt;= ___ ~ \"___\",\n    ___ &lt;= ___ ~ \"___\",\n    ___ &gt; ___ ~ \"___\"\n  )) |&gt;\n  group_by(___) |&gt;\n  summarize(n = n())\n\nMake size: accommodates 2 or fewer Small, 4 or fewer Medium, more Large. Count each.\nMake beds: bedrooms 1 One, 2 Two, more Three plus. Count each.\nMake price_group: nightly_price 150 or less Low, 300 or less Middle, more High. Count each.",
+    "crumbs": [
+      "Reading 6: Comparing Groups and Joining Tables",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading06/pages/04-notebook-drills.html#drill-4.-is-the-segment-worth-anything",
+    "href": "reading06/pages/04-notebook-drills.html#drill-4.-is-the-segment-worth-anything",
+    "title": "Notebook drills",
+    "section": "Drill 4. Is the segment worth anything?",
+    "text": "Drill 4. Is the segment worth anything?\ngrackle_homes |&gt;\n  mutate(___ = case_when(...)) |&gt;\n  group_by(___) |&gt;\n  summarize(n = n(),\n            median_price = median(nightly_price))\nNext to each rung, write one line: is this segment worth using for price? Why?\n\nTwo-way size from accommodates (4 or fewer Small), with n and median nightly_price.\nTwo-way beds from bedrooms (2 or fewer Few), with n and median nightly_price.",
+    "crumbs": [
+      "Reading 6: Comparing Groups and Joining Tables",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading06/pages/04-notebook-drills.html#drill-5.-how-many-rows-per-key",
+    "href": "reading06/pages/04-notebook-drills.html#drill-5.-how-many-rows-per-key",
+    "title": "Notebook drills",
+    "section": "Drill 5. How many rows per key?",
+    "text": "Drill 5. How many rows per key?\n___ |&gt;\n  group_by(___) |&gt;\n  summarize(n = n()) |&gt;\n  arrange(desc(n))\nThe top row shows the most rows any one key has. Next to rung 1, write: if everything lived in one table, how many times would that client’s channel be written?\n\nCount the rows of grackle_stays for each client_id, most first.\nCount the rows of grackle_clients for each client_id, most first.\nCount the rows of grackle_homes for each listing_id, most first.\nCount the rows of grackle_clients for each channel, most first.",
+    "crumbs": [
+      "Reading 6: Comparing Groups and Joining Tables",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading06/pages/04-notebook-drills.html#drill-6.-join-then-count-the-rows",
+    "href": "reading06/pages/04-notebook-drills.html#drill-6.-join-then-count-the-rows",
+    "title": "Notebook drills",
+    "section": "Drill 6. Join, then count the rows",
+    "text": "Drill 6. Join, then count the rows\n___ |&gt;\n  left_join(___, by = \"___\") |&gt;\n  summarize(n = n())\nBefore each rung, write how many rows you expect, and whether the join is 1:1 or many:1.\n\nJoin grackle_homes onto grackle_clients by listing_id. Count the rows.\nJoin grackle_clients onto grackle_homes by listing_id. Count the rows.\nJoin grackle_clients onto grackle_stays by client_id. Count the rows.\nJoin grackle_channels onto grackle_clients by channel. Count the rows.",
+    "crumbs": [
+      "Reading 6: Comparing Groups and Joining Tables",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading06/pages/04-notebook-drills.html#drill-7.-join-then-count-the-misses",
+    "href": "reading06/pages/04-notebook-drills.html#drill-7.-join-then-count-the-misses",
+    "title": "Notebook drills",
+    "section": "Drill 7. Join, then count the misses",
+    "text": "Drill 7. Join, then count the misses\n___ |&gt;\n  left_join(___, by = \"___\") |&gt;\n  summarize(n_rows = n(),\n            no_match = sum(is.na(___)))\n\nJoin grackle_channels onto grackle_clients by channel. Count the rows and the rows with no leads.\nJoin grackle_channels onto grackle_clients by channel. Count the rows and the rows with no spend.\nJoin grackle_homes onto grackle_clients by listing_id. Count the rows and the rows with no price_tier.\nJoin grackle_clients onto grackle_stays by client_id. Count the rows and the rows with no plan.",
+    "crumbs": [
+      "Reading 6: Comparing Groups and Joining Tables",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  },
+  {
+    "objectID": "reading06/pages/04-notebook-drills.html#drill-8.-join-then-summarize-by-group",
+    "href": "reading06/pages/04-notebook-drills.html#drill-8.-join-then-summarize-by-group",
+    "title": "Notebook drills",
+    "section": "Drill 8. Join, then summarize by group",
+    "text": "Drill 8. Join, then summarize by group\n___ |&gt;\n  left_join(___, by = \"___\") |&gt;\n  group_by(___) |&gt;\n  summarize(median____ = median(___))\n\nClients joined to homes: median years_with_grackle for each price_tier.\nClients joined to homes: median years_with_grackle for each room_type.\nStays joined to clients: median revenue for each plan.\nStays joined to clients: median revenue for each channel.",
+    "crumbs": [
+      "Reading 6: Comparing Groups and Joining Tables",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Notebook drills</span>"
+    ]
+  }
+]

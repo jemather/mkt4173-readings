@@ -1,0 +1,46 @@
+/* practice.css — MKT4173 readings: inline practice questions and quiz link */
+div.practice { margin: 0.4rem 0 1rem; }
+div.practice ol { padding-left: 0; list-style-position: inside; }
+div.practice ol > li {
+  cursor: pointer; border: 1px solid #d9dde3; border-radius: 6px;
+  padding: 0.45rem 0.7rem; margin: 0.35rem 0; background: #fff;
+}
+div.practice ol > li:hover, div.practice ol > li:focus { border-color: #1F3864; outline: none; }
+div.practice ol > li.is-wrong { border-color: #b3261e; background: #fbebeb; color: #6b1a14; }
+div.practice ol > li.is-right { border-color: #46632B; background: #e5f4e4; font-weight: 600; }
+div.practice.solved ol > li:not(.is-right) { cursor: default; opacity: 0.6; }
+.practice-msg { font-family: system-ui, sans-serif; font-weight: 600; margin: 0.3rem 0; min-height: 1.2em; }
+.practice-msg.right { color: #46632B; }
+.practice-msg.wrong { color: #b3261e; }
+.practice-feedback { display: none; }
+.practice-feedback.show { display: block; border-left: 3px solid #46632B; padding-left: 0.7rem; }
+a.quiz-button {
+  display: inline-block; background: #1F3864; color: #fff !important; text-decoration: none;
+  padding: 0.5rem 1rem; border-radius: 6px; font-family: system-ui, sans-serif; font-weight: 600;
+}
+
+/* "On this page" list: make the section the reader is in easy to spot */
+#TOC .nav-link { border-left: 3px solid transparent; padding-left: 0.5rem; }
+#TOC .nav-link.active {
+  color: #1F3864 !important; font-weight: 700; border-left-color: #1F3864; background: #eef1f6;
+}
+/* Page arrows at the bottom: bigger targets */
+.page-navigation .nav-page a { font-weight: 600; }
+
+/* "In this reading" page list (built by practice.js) */
+#reading-pages { font-family: system-ui, sans-serif; font-size: 0.85rem; margin-bottom: 1rem; }
+#reading-pages h2 { font-size: 0.85rem; font-weight: 700; margin: 0 0 0.4rem; border: 0; }
+#reading-pages ol { list-style: none; padding: 0; margin: 0; counter-reset: pg; }
+#reading-pages li { counter-increment: pg; }
+#reading-pages a {
+  display: block; padding: 0.2rem 0.5rem; color: #4a5260; text-decoration: none;
+  border-left: 3px solid #d9dde3;
+}
+#reading-pages a::before { content: counter(pg) ". "; }
+#reading-pages a:hover { color: #1F3864; border-left-color: #8a9bbd; }
+#reading-pages a.current { color: #1F3864; font-weight: 700; border-left-color: #1F3864; background: #eef1f6; }
+nav.page-navigation-top { margin: 0 0 1.2rem; padding-top: 0; border-top: 0; font-size: 0.9rem; }
+
+/* Review builds only: link to edit the reading's source on GitHub */
+.edit-link { font-family: system-ui, sans-serif; font-size: 0.85rem; color: #6B7280; margin: -0.5rem 0 1rem; }
+.edit-link a { font-weight: 600; }
